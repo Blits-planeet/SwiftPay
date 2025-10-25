@@ -87,20 +87,7 @@ export default function Home() {
                 <div className="flex flex-col items-center mb-8">
                   <Popover>
                     <PopoverTrigger asChild>
-                      <button className="text-xl sm:text-2xl font-display font-bold mb-8 tracking-wide animate-fade-in-up animation-delay-200 cursor-pointer hover:opacity-80 transition-opacity relative inline-block" style={{fontFamily: "'Outfit', sans-serif"}}>
-                        <div className="absolute -top-16 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
-                          <span className="text-xs text-primary/60 font-medium whitespace-nowrap">Click for socials</span>
-                          <svg className="w-12 h-16 text-primary/70" viewBox="0 0 80 100" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                            <path 
-                              d="M 40 10 L 40 30 M 40 30 Q 50 35, 50 45 Q 50 55, 40 60 Q 30 55, 30 45 Q 30 35, 40 30 M 40 60 L 40 80 M 40 80 L 35 75 M 40 80 L 45 75" 
-                              strokeDasharray="200"
-                              strokeDashoffset="200"
-                              style={{
-                                animation: 'drawArrow 2.5s ease-in-out infinite'
-                              }}
-                            />
-                          </svg>
-                        </div>
+                      <button className="text-xl sm:text-2xl font-display font-bold mb-8 tracking-wide animate-fade-in-up animation-delay-200 cursor-pointer hover:opacity-80 transition-opacity" style={{fontFamily: "'Outfit', sans-serif"}}>
                         <span className="text-muted-foreground/70">Made By</span>{" "}
                         <span className="text-foreground hover:text-foreground/80 transition-colors">Drift</span>
                         <span className="text-primary font-black drop-shadow-lg">V8</span>
