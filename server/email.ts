@@ -27,7 +27,7 @@ export async function sendEmail(options: EmailOptions): Promise<void> {
 
   try {
     await resend.emails.send({
-      from: 'Project V8 driftV8.xyz', // Use your verified domain once set up
+      from: 'Project V8 <noreply@driftv8.xyz>',
       to: options.to,
       subject: options.subject,
       text: options.text,
@@ -47,7 +47,7 @@ export async function sendContactNotification(
   message: string
 ): Promise<void> {
   await sendEmail({
-    to: "contact@driftV8.xyz", // Replace with your actual business email
+    to: "contact@driftv8.xyz",
     subject: `New Contact Form: ${subject}`,
     text: `
 New contact form submission from Project V8:
@@ -94,7 +94,7 @@ export async function sendCustomOrderNotification(
 ): Promise<void> {
   // Send to your business email
   await sendEmail({
-    to: "custom@driftV8.xyz", // Replace with your actual business email
+    to: "custom@driftv8.xyz",
     subject: `New Custom Order: ${category}`,
     text: `
 New custom order request:
