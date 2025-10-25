@@ -216,9 +216,20 @@ export default function Home() {
             <p className="text-sm text-muted-foreground mt-4 max-w-xl mx-auto">
               Support the development of Project V8 and help us continue creating amazing tools
             </p>
-            
-            {/* Animated Divider Line */}
-            <div className="h-0.5 w-32 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full mt-6 mb-6 mx-auto animate-shimmer"></div>
+          </div>
+
+          {/* Decorative Divider Section */}
+          <div className="relative py-8 max-w-2xl mx-auto">
+            <div className="absolute inset-0 flex items-center" aria-hidden="true">
+              <div className="w-full border-t-2 border-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+            </div>
+            <div className="relative flex justify-center">
+              <div className="flex items-center gap-3 px-6 py-2 bg-background rounded-full border-2 border-primary/30 shadow-lg shadow-primary/10">
+                <div className="h-2 w-2 rounded-full bg-primary animate-pulse"></div>
+                <div className="h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full animate-shimmer"></div>
+                <div className="h-2 w-2 rounded-full bg-primary animate-pulse" style={{ animationDelay: '0.5s' }}></div>
+              </div>
+            </div>
           </div>
 
           <div className="max-w-2xl mx-auto">
