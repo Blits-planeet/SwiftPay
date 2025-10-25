@@ -1,7 +1,8 @@
 
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Only initialize Resend if API key is available
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
 
 export interface EmailOptions {
   to: string;
@@ -12,7 +13,7 @@ export interface EmailOptions {
 
 export async function sendEmail(options: EmailOptions): Promise<void> {
   // If no API key is configured, fall back to console logging
-  if (!process.env.RESEND_API_KEY) {
+  if (!resend) {
     console.log("=".repeat(60));
     console.log("📧 EMAIL NOTIFICATION (No API Key - Console Only)");
     console.log("=".repeat(60));
