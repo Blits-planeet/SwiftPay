@@ -101,7 +101,7 @@ export default function Home() {
                     data-testid="button-order-now"
                   >
                     <Shield className="mr-2 h-4 w-4" />
-                    Shop Now
+                    Order Now
                   </Button>
                 </Link>
                 
@@ -111,7 +111,7 @@ export default function Home() {
                     size="default"
                     className="px-6 py-2.5 text-sm font-medium"
                   >
-                    View Collection
+                    View Orders
                   </Button>
                 </Link>
               </div>
