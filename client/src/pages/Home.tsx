@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Navigation } from "@/components/Navigation";
-import { ArrowRight, Shield, Zap, CreditCard, Sparkles, Code, Layers } from "lucide-react";
+import { ArrowRight, Shield, Zap, CreditCard, Sparkles, Code, Layers, Bot, Server, Globe, Wrench } from "lucide-react";
 import geometricPattern from "@assets/generated_images/Modern_geometric_background_pattern_e74837f7.png";
 
 export default function Home() {
@@ -199,22 +199,31 @@ export default function Home() {
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {["Discord Bots", "Discord Servers", "Web Development", "Custom Solutions"].map(
-              (service, index) => (
-                <Card
-                  key={index}
-                  className="group relative p-8 hover-elevate transition-all duration-300 overflow-hidden border-2 border-transparent hover:border-primary/30 rounded-2xl hover:shadow-lg hover:shadow-primary/20 cursor-pointer"
-                  data-testid={`card-service-${index}`}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  <div className="relative text-center">
-                    <h3 className="text-lg font-display font-semibold group-hover:text-primary transition-colors">
-                      {service}
-                    </h3>
+            {[
+              { name: "Discord Bots", icon: Bot, description: "Custom automated bots" },
+              { name: "Discord Servers", icon: Server, description: "Professional server setups" },
+              { name: "Web Development", icon: Globe, description: "Modern web applications" },
+              { name: "Custom Solutions", icon: Wrench, description: "Tailored to your needs" }
+            ].map((service, index) => (
+              <Card
+                key={index}
+                className="group relative p-8 hover-elevate transition-all duration-300 overflow-hidden border-2 border-transparent hover:border-primary/30 rounded-2xl hover:shadow-lg hover:shadow-primary/20 cursor-pointer"
+                data-testid={`card-service-${index}`}
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className="relative text-center">
+                  <div className="inline-flex p-3 rounded-2xl bg-primary/10 mb-4 group-hover:bg-primary/20 transition-all group-hover:scale-110 duration-300">
+                    <service.icon className="h-8 w-8 text-primary" />
                   </div>
-                </Card>
-              )
-            )}
+                  <h3 className="text-lg font-display font-semibold mb-2 group-hover:text-primary transition-colors">
+                    {service.name}
+                  </h3>
+                  <p className="text-sm text-muted-foreground group-hover:text-foreground/80 transition-colors">
+                    {service.description}
+                  </p>
+                </div>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
