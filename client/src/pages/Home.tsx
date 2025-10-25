@@ -50,7 +50,7 @@ export default function Home() {
       <Navigation />
       
       {/* Hero Section with Banner Image */}
-      <section className="relative pt-32 pb-32 px-4 overflow-hidden min-h-[90vh] flex items-center">
+      <section className="relative pt-24 pb-32 px-4 overflow-hidden min-h-[90vh] flex items-center">
         {/* Background Pattern */}
         <div 
           className="absolute inset-0 opacity-5"
@@ -67,30 +67,31 @@ export default function Home() {
         {/* Floating Orbs Effect */}
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-float"></div>
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/15 rounded-full blur-3xl animate-float-delayed"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl animate-pulse-slow"></div>
         
         <div className="relative max-w-4xl mx-auto w-full">
           <div className="text-center">
               <div className="mb-10">
-                <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20 border-2 border-primary/30 mb-8 shadow-lg shadow-primary/20 hover-elevate animate-pulse-subtle backdrop-blur-sm">
-                  <Sparkles className="h-5 w-5 text-primary animate-pulse" />
-                  <span className="text-base font-display font-bold tracking-wide bg-gradient-to-r from-primary via-primary/90 to-primary bg-clip-text text-transparent">Premium Development Services</span>
-                  <Sparkles className="h-5 w-5 text-primary animate-pulse" />
-                </div>
-                
-                <h1 className="text-5xl sm:text-6xl lg:text-8xl font-display font-black mb-6 tracking-tight">
-                  <span className="inline-block text-foreground drop-shadow-md hover:scale-105 transition-transform">Project</span>{" "}
-                  <span className="inline-block text-primary drop-shadow-2xl animate-pulse-subtle bg-gradient-to-br from-primary to-primary/70 bg-clip-text">V8</span>
+                <h1 className="text-6xl sm:text-7xl lg:text-9xl font-display font-black mb-8 tracking-tight animate-fade-in-up">
+                  <span className="inline-block text-foreground drop-shadow-md hover:scale-105 transition-transform bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground to-foreground/80" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '-0.02em'}}>Project</span>{" "}
+                  <span className="inline-block text-primary drop-shadow-2xl animate-glow bg-gradient-to-br from-primary via-primary to-primary/70 bg-clip-text" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '-0.02em', textShadow: '0 0 40px rgba(220, 38, 38, 0.4)'}}>V8</span>
                 </h1>
                 
-                <div className="h-1.5 w-40 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full mb-8 mx-auto animate-pulse"></div>
+                <div className="h-1.5 w-48 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full mb-10 mx-auto animate-shimmer"></div>
                 
-                <p className="text-2xl sm:text-3xl font-display font-bold mb-6 tracking-wide">
-                  <span className="text-muted-foreground/80">Made By</span>{" "}
+                <p className="text-3xl sm:text-4xl font-display font-bold mb-8 tracking-wide animate-fade-in-up animation-delay-200" style={{fontFamily: "'Outfit', sans-serif"}}>
+                  <span className="text-muted-foreground/70">Made By</span>{" "}
                   <span className="text-foreground hover:text-foreground/80 transition-colors">Drift</span>
                   <span className="text-primary font-black drop-shadow-lg">V8</span>
                 </p>
                 
-                <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
+                <div className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-primary/15 via-primary/10 to-primary/15 border-2 border-primary/30 mb-8 shadow-xl shadow-primary/20 hover-elevate animate-float-badge backdrop-blur-md">
+                  <Sparkles className="h-6 w-6 text-primary animate-pulse" />
+                  <span className="text-lg font-display font-bold tracking-wide bg-gradient-to-r from-primary via-primary/90 to-primary bg-clip-text text-transparent" style={{fontFamily: "'Outfit', sans-serif"}}>Premium Development Services</span>
+                  <Sparkles className="h-6 w-6 text-primary animate-pulse" />
+                </div>
+                
+                <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed animate-fade-in-up animation-delay-400" style={{fontFamily: "'Inter', sans-serif"}}>
                   Transform your ideas into reality with our expert development services. From Discord bots to full-stack web applications.
                 </p>
               </div>
