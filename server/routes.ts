@@ -22,13 +22,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
 
       const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+      
+      // Simple fallback pricing based on description length and category
+      const calculateFallbackPrice = (cat: string, desc: string) => {
+        const basePrice = 100;
+        const lengthMultiplier = Math.min(desc.length / 100, 5);
+        const categoryMultiplier = cat.includes("Mobile") || cat.includes("Web") ? 1.5 : 1;
+        return Math.round(basePrice * lengthMultiplier * categoryMultiplier);
+      };
+      
       if (!OPENAI_API_KEY) {
         // Fallback if no API key
+        const price = calculateFallbackPrice(category, description);
         return res.json({
-          price: 0,
-          difficulty: "Unknown",
-          estimatedDays: "TBD",
-          difficultyLevel: 0
+          price,
+          difficulty: "Estimated",
+          estimatedDays: "3-7 days",
+          difficultyLevel: 2
         });
       }
 
@@ -81,11 +91,18 @@ Respond ONLY with valid JSON in this exact format:
       res.json(estimate);
     } catch (error) {
       console.error("Error estimating price:", error);
+      
+      // Use fallback pricing algorithm if AI fails
+      const basePrice = 100;
+      const lengthMultiplier = Math.min(description.length / 100, 5);
+      const categoryMultiplier = category.includes("Mobile") || category.includes("Web") ? 1.5 : 1;
+      const price = Math.round(basePrice * lengthMultiplier * categoryMultiplier);
+      
       res.json({
-        price: 0,
-        difficulty: "Unknown",
-        estimatedDays: "TBD",
-        difficultyLevel: 0
+        price,
+        difficulty: "Estimated (AI unavailable)",
+        estimatedDays: "3-7 days",
+        difficultyLevel: 2
       });
     }
   });
