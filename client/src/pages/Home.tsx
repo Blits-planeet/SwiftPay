@@ -93,45 +93,44 @@ export default function Home() {
                 </p>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
+              <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
                 <Link href="/custom-order">
                   <Button
-                    size="lg"
-                    className="group relative overflow-hidden px-8 py-6 text-base font-semibold shadow-xl hover:shadow-2xl hover:shadow-primary/50 transition-all duration-300 hover:scale-105 active:scale-95"
+                    size="default"
+                    className="group relative overflow-hidden px-6 py-2 text-sm font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
                     data-testid="button-order-now"
                   >
                     <span className="relative z-10 flex items-center">
-                      Order Now
-                      <ArrowRight className="ml-2 h-5 w-5 transition-transform group-hover:translate-x-1" />
+                      <Shield className="mr-2 h-4 w-4" />
+                      Shop Now
                     </span>
-                    <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
                   </Button>
                 </Link>
                 
                 <Link href="/orders">
                   <Button
                     variant="outline"
-                    size="lg"
-                    className="px-8 py-6 text-base font-semibold border-2 hover-elevate"
+                    size="default"
+                    className="px-6 py-2 text-sm font-semibold hover-elevate"
                   >
-                    View Orders
+                    View Collection
                   </Button>
                 </Link>
               </div>
               
               {/* Trust Indicators */}
-              <div className="flex flex-wrap justify-center gap-6 text-sm">
+              <div className="flex flex-wrap justify-center gap-8 text-sm mt-12">
                 <div className="flex items-center gap-2 text-muted-foreground">
-                  <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
-                  <span>Fast Delivery</span>
+                  <CreditCard className="h-5 w-5 text-primary" />
+                  <span>Free Shipping</span>
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground">
-                  <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
-                  <span>Secure Payments</span>
+                  <Shield className="h-5 w-5 text-primary" />
+                  <span>Secure Checkout</span>
                 </div>
                 <div className="flex items-center gap-2 text-muted-foreground">
-                  <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
-                  <span>Expert Support</span>
+                  <Zap className="h-5 w-5 text-primary" />
+                  <span>24/7 Support</span>
                 </div>
               </div>
             </div>
