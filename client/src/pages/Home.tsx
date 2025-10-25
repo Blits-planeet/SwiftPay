@@ -203,6 +203,20 @@ export default function Home() {
         <div className="absolute bottom-10 right-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-float-delayed pointer-events-none"></div>
         
         <div className="relative max-w-6xl mx-auto">
+          {/* Decorative Divider Section */}
+          <div className="relative py-8 max-w-2xl mx-auto mb-8">
+            <div className="absolute inset-0 flex items-center" aria-hidden="true">
+              <div className="w-full border-t-2 border-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+            </div>
+            <div className="relative flex justify-center">
+              <div className="flex items-center gap-3 px-6 py-2 bg-background rounded-full border-2 border-primary/30 shadow-lg shadow-primary/10">
+                <div className="h-2 w-2 rounded-full bg-primary animate-pulse"></div>
+                <div className="h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full animate-shimmer"></div>
+                <div className="h-2 w-2 rounded-full bg-primary animate-pulse" style={{ animationDelay: '0.5s' }}></div>
+              </div>
+            </div>
+          </div>
+
           <div className="text-center mb-8">
             <button
               onClick={() => setDonationDialogOpen(true)}
@@ -237,6 +251,20 @@ export default function Home() {
               Top Supporters
             </h3>
             <DonationLeaderboard />
+          </div>
+
+          {/* Decorative Divider Section */}
+          <div className="relative py-8 max-w-2xl mx-auto mt-8">
+            <div className="absolute inset-0 flex items-center" aria-hidden="true">
+              <div className="w-full border-t-2 border-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+            </div>
+            <div className="relative flex justify-center">
+              <div className="flex items-center gap-3 px-6 py-2 bg-background rounded-full border-2 border-primary/30 shadow-lg shadow-primary/10">
+                <div className="h-2 w-2 rounded-full bg-primary animate-pulse"></div>
+                <div className="h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full animate-shimmer"></div>
+                <div className="h-2 w-2 rounded-full bg-primary animate-pulse" style={{ animationDelay: '0.5s' }}></div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -292,6 +320,20 @@ export default function Home() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse-slow pointer-events-none"></div>
         
         <div className="relative max-w-7xl mx-auto">
+          {/* Decorative Divider Section */}
+          <div className="relative py-8 max-w-2xl mx-auto mb-8">
+            <div className="absolute inset-0 flex items-center" aria-hidden="true">
+              <div className="w-full border-t-2 border-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
+            </div>
+            <div className="relative flex justify-center">
+              <div className="flex items-center gap-3 px-6 py-2 bg-background rounded-full border-2 border-primary/30 shadow-lg shadow-primary/10">
+                <div className="h-2 w-2 rounded-full bg-primary animate-pulse"></div>
+                <div className="h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full animate-shimmer"></div>
+                <div className="h-2 w-2 rounded-full bg-primary animate-pulse" style={{ animationDelay: '0.5s' }}></div>
+              </div>
+            </div>
+          </div>
+
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
               Our Services
