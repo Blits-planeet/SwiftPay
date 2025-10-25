@@ -46,7 +46,7 @@ export async function sendContactNotification(
   message: string
 ): Promise<void> {
   await sendEmail({
-    to: "contact@driftV8.xyz", // Update with your real email
+    to: "youremail@example.com", // Replace with your actual business email
     subject: `New Contact Form: ${subject}`,
     text: `
 New contact form submission from Project V8:
@@ -93,7 +93,7 @@ export async function sendCustomOrderNotification(
 ): Promise<void> {
   // Send to your business email
   await sendEmail({
-    to: "custom@driftV8.xyz", // Update with your real email
+    to: "youremail@example.com", // Replace with your actual business email
     subject: `New Custom Order: ${category}`,
     text: `
 New custom order request:
