@@ -8,7 +8,6 @@ import Home from "@/pages/Home";
 import Contact from "@/pages/Contact";
 import Orders from "@/pages/Orders";
 import CustomOrder from "@/pages/CustomOrder";
-import StripeTest from "@/pages/StripeTest";
 
 function Router() {
   return (
@@ -17,7 +16,6 @@ function Router() {
       <Route path="/contact" component={Contact} />
       <Route path="/orders" component={Orders} />
       <Route path="/custom-order" component={CustomOrder} />
-      <Route path="/stripe-test" component={StripeTest} />
       <Route component={NotFound} />
     </Switch>
   );
