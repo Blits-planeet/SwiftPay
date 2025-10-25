@@ -17,6 +17,7 @@ export function Navigation() {
     { path: "/", label: "Home" },
     { path: "/orders", label: "Orders" },
     { path: "/custom-order", label: "Custom Order" },
+    { path: "/donate", label: "Donate" },
     { path: "/contact", label: "Contact" },
   ];
 
