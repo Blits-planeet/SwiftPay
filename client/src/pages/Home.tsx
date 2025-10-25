@@ -50,7 +50,7 @@ export default function Home() {
       <Navigation />
       
       {/* Hero Section with Banner Image */}
-      <section className="relative pt-16 pb-32 px-4 overflow-hidden min-h-[85vh] flex items-center">
+      <section className="relative pt-32 pb-32 px-4 overflow-hidden min-h-[90vh] flex items-center">
         {/* Background Pattern */}
         <div 
           className="absolute inset-0 opacity-5"
@@ -70,22 +70,24 @@ export default function Home() {
         
         <div className="relative max-w-4xl mx-auto w-full">
           <div className="text-center">
-              <div className="mb-6">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
-                  <Sparkles className="h-4 w-4 text-primary" />
-                  <span className="text-sm font-medium text-primary">Premium Development Services</span>
+              <div className="mb-10">
+                <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20 border-2 border-primary/30 mb-8 shadow-lg shadow-primary/20 hover-elevate animate-pulse-subtle backdrop-blur-sm">
+                  <Sparkles className="h-5 w-5 text-primary animate-pulse" />
+                  <span className="text-base font-display font-bold tracking-wide bg-gradient-to-r from-primary via-primary/90 to-primary bg-clip-text text-transparent">Premium Development Services</span>
+                  <Sparkles className="h-5 w-5 text-primary animate-pulse" />
                 </div>
                 
-                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold mb-4 tracking-tight">
-                  <span className="inline-block text-foreground drop-shadow-sm">Project</span>{" "}
-                  <span className="inline-block text-primary drop-shadow-lg animate-pulse-subtle">V8</span>
+                <h1 className="text-5xl sm:text-6xl lg:text-8xl font-display font-black mb-6 tracking-tight">
+                  <span className="inline-block text-foreground drop-shadow-md hover:scale-105 transition-transform">Project</span>{" "}
+                  <span className="inline-block text-primary drop-shadow-2xl animate-pulse-subtle bg-gradient-to-br from-primary to-primary/70 bg-clip-text">V8</span>
                 </h1>
                 
-                <div className="h-1 w-32 bg-gradient-to-r from-primary via-primary/50 to-transparent rounded-full mb-6 mx-auto"></div>
+                <div className="h-1.5 w-40 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full mb-8 mx-auto animate-pulse"></div>
                 
-                <p className="text-xl sm:text-2xl font-display font-medium mb-4 text-muted-foreground">
-                  Made By <span className="text-foreground">Drift</span>
-                  <span className="text-primary font-bold">V8</span>
+                <p className="text-2xl sm:text-3xl font-display font-bold mb-6 tracking-wide">
+                  <span className="text-muted-foreground/80">Made By</span>{" "}
+                  <span className="text-foreground hover:text-foreground/80 transition-colors">Drift</span>
+                  <span className="text-primary font-black drop-shadow-lg">V8</span>
                 </p>
                 
                 <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
@@ -93,23 +95,24 @@ export default function Home() {
                 </p>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <Link href="/custom-order">
                   <Button
-                    size="default"
-                    className="px-6 py-2.5 text-sm font-medium"
+                    size="lg"
+                    className="px-8 py-6 text-base font-bold shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-all hover:scale-105"
                     data-testid="button-order-now"
                   >
-                    <Shield className="mr-2 h-4 w-4" />
+                    <Shield className="mr-2 h-5 w-5" />
                     Order Now
+                    <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
                 
                 <Link href="/orders">
                   <Button
                     variant="secondary"
-                    size="default"
-                    className="px-6 py-2.5 text-sm font-medium"
+                    size="lg"
+                    className="px-8 py-6 text-base font-bold hover:scale-105 transition-all"
                   >
                     View Orders
                   </Button>

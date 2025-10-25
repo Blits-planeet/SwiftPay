@@ -15,6 +15,7 @@ export interface IStorage {
   getOrders(): Promise<Order[]>;
   getOrder(id: string): Promise<Order | undefined>;
   createOrder(order: InsertOrder): Promise<Order>;
+  updateOrderRating(id: string, rating: number): Promise<Order | undefined>;
 
   // Custom Orders
   getCustomOrders(): Promise<CustomOrder[]>;
@@ -39,12 +40,19 @@ export class MemStorage implements IStorage {
   private customOrders: Map<string, CustomOrder>;
   private contactSubmissions: Map<string, ContactSubmission>;
   private cartItems: Map<string, CartItem>;
+  private orderCounter: number;
 
   constructor() {
     this.orders = new Map();
     this.customOrders = new Map();
     this.contactSubmissions = new Map();
     this.cartItems = new Map();
+    this.orderCounter = 1000;
+  }
+  
+  private generateOrderNumber(): string {
+    this.orderCounter++;
+    return `ORD-${this.orderCounter}`;
   }
 
   // Orders
@@ -63,10 +71,21 @@ export class MemStorage implements IStorage {
     const order: Order = {
       ...insertOrder,
       id,
+      orderNumber: this.generateOrderNumber(),
+      rating: null,
       createdAt: new Date(),
     };
     this.orders.set(id, order);
     return order;
+  }
+
+  async updateOrderRating(id: string, rating: number): Promise<Order | undefined> {
+    const order = this.orders.get(id);
+    if (!order) return undefined;
+    
+    const updatedOrder = { ...order, rating: rating.toString() };
+    this.orders.set(id, updatedOrder);
+    return updatedOrder;
   }
 
   // Custom Orders
@@ -129,6 +148,7 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const item: CartItem = {
       ...insertItem,
+      imageUrls: insertItem.imageUrls ?? null,
       id,
       quantity: "1",
       createdAt: new Date(),

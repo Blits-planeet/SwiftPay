@@ -6,11 +6,13 @@ import { z } from "zod";
 // Orders table - stores all completed orders
 export const orders = pgTable("orders", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  orderNumber: text("order_number").notNull(),
   customerName: text("customer_name").notNull(),
   customerEmail: text("customer_email").notNull(),
   amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
   paymentMethod: text("payment_method").notNull(),
   description: text("description").notNull(),
+  rating: decimal("rating", { precision: 2, scale: 1 }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
@@ -53,6 +55,8 @@ export const cartItems = pgTable("cart_items", {
 export const insertOrderSchema = createInsertSchema(orders).omit({
   id: true,
   createdAt: true,
+  orderNumber: true,
+  rating: true,
 });
 
 export const insertCustomOrderSchema = createInsertSchema(customOrders).omit({

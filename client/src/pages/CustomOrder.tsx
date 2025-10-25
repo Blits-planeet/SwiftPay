@@ -28,8 +28,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Upload, X, DollarSign, Info } from "lucide-react";
+import { Upload, X, DollarSign, Info, CreditCard, Wallet, Bitcoin } from "lucide-react";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { SiPaypal } from "react-icons/si";
 
 const customOrderFormSchema = insertCustomOrderSchema.extend({
   customerEmail: z.string().email("Please enter a valid email address"),
@@ -50,31 +51,31 @@ const categories = [
 ];
 
 const paymentMethods = [
-  { id: "stripe", name: "Credit Card (Stripe)", available: true },
-  { id: "paypal", name: "PayPal", available: true },
-  { id: "cashapp", name: "Cash App", available: false },
-  { id: "crypto", name: "Cryptocurrency", available: false },
+  { id: "stripe", name: "Credit Card", icon: CreditCard, available: true },
+  { id: "paypal", name: "PayPal", icon: SiPaypal, available: true },
+  { id: "cashapp", name: "Cash App", icon: Wallet, available: true },
+  { id: "crypto", name: "Crypto", icon: Bitcoin, available: true },
 ];
 
 // Price estimation logic based on category and description complexity
 function estimatePrice(category: string, description: string): number {
   const baseRates: Record<string, number> = {
-    "Discord Bots": 150,
-    "Discord Servers": 75,
-    "Web Development": 300,
-    "Mobile Apps": 500,
-    "Design Services": 100,
-    "Database Setup": 200,
-    "API Integration": 250,
-    "Custom Solution": 200,
+    "Discord Bots": 75,
+    "Discord Servers": 35,
+    "Web Development": 150,
+    "Mobile Apps": 250,
+    "Design Services": 50,
+    "Database Setup": 100,
+    "API Integration": 125,
+    "Custom Solution": 100,
   };
 
-  let basePrice = baseRates[category] || 200;
+  let basePrice = baseRates[category] || 100;
   
   // Adjust based on description length/complexity
   const wordCount = description.trim().split(/\s+/).length;
-  if (wordCount > 100) basePrice *= 1.5;
-  else if (wordCount > 50) basePrice *= 1.25;
+  if (wordCount > 100) basePrice *= 1.4;
+  else if (wordCount > 50) basePrice *= 1.2;
   
   // Add some variance
   const complexityKeywords = [
@@ -91,14 +92,14 @@ function estimatePrice(category: string, description: string): number {
     description.toLowerCase().includes(keyword)
   );
   
-  if (hasComplexity) basePrice *= 1.3;
+  if (hasComplexity) basePrice *= 1.2;
   
   return Math.round(basePrice);
 }
 
 export default function CustomOrder() {
   const { toast } = useToast();
-  const [estimatedPrice, setEstimatedPrice] = useState(200);
+  const [estimatedPrice, setEstimatedPrice] = useState(100);
   const [imageFiles, setImageFiles] = useState<File[]>([]);
   
   const form = useForm<CustomOrderFormData>({
@@ -108,7 +109,7 @@ export default function CustomOrder() {
       customerEmail: "",
       category: "",
       description: "",
-      estimatedPrice: "200",
+      estimatedPrice: "100",
       paymentMethod: "",
       imageUrls: [],
     },
@@ -138,7 +139,7 @@ export default function CustomOrder() {
       });
       form.reset();
       setImageFiles([]);
-      setEstimatedPrice(200);
+      setEstimatedPrice(100);
     },
     onError: () => {
       toast({
@@ -348,32 +349,36 @@ export default function CustomOrder() {
                       render={({ field }) => (
                         <FormItem>
                           <FormControl>
-                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                              {paymentMethods.map((method) => (
-                                <button
-                                  key={method.id}
-                                  type="button"
-                                  onClick={() =>
-                                    method.available && field.onChange(method.id)
-                                  }
-                                  disabled={!method.available}
-                                  className={`p-4 rounded-lg border-2 transition-all text-center ${
-                                    field.value === method.id
-                                      ? "border-primary bg-primary/5"
-                                      : "border-border hover-elevate"
-                                  } ${!method.available ? "opacity-50 cursor-not-allowed" : ""}`}
-                                  data-testid={`button-payment-${method.id}`}
-                                >
-                                  <div className="font-display font-semibold">
-                                    {method.name}
-                                  </div>
-                                  {!method.available && (
-                                    <Badge variant="secondary" className="mt-2">
-                                      Coming Soon
-                                    </Badge>
-                                  )}
-                                </button>
-                              ))}
+                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                              {paymentMethods.map((method) => {
+                                const IconComponent = method.icon;
+                                return (
+                                  <button
+                                    key={method.id}
+                                    type="button"
+                                    onClick={() =>
+                                      method.available && field.onChange(method.id)
+                                    }
+                                    disabled={!method.available}
+                                    className={`p-4 rounded-lg border-2 transition-all text-center flex flex-col items-center gap-2 ${
+                                      field.value === method.id
+                                        ? "border-primary bg-primary/5"
+                                        : "border-border hover-elevate"
+                                    } ${!method.available ? "opacity-50 cursor-not-allowed" : ""}`}
+                                    data-testid={`button-payment-${method.id}`}
+                                  >
+                                    <IconComponent className="h-6 w-6" />
+                                    <div className="font-display font-semibold text-sm">
+                                      {method.name}
+                                    </div>
+                                    {!method.available && (
+                                      <Badge variant="secondary" className="mt-1">
+                                        Soon
+                                      </Badge>
+                                    )}
+                                  </button>
+                                );
+                              })}
                             </div>
                           </FormControl>
                           <FormMessage />

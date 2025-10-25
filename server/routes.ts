@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertOrderSchema, insertCustomOrderSchema, insertContactSubmissionSchema, insertCartItemSchema } from "@shared/schema";
-import { sendContactNotification, sendCustomOrderNotification } from "./email";
+import { sendContactNotification, sendCustomOrderNotification, sendOrderConfirmation } from "./email";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
 import { createStripeCheckoutSession, verifyStripeSession, getStripePublishableKey } from "./stripe";
 
@@ -33,6 +33,64 @@ export async function registerRoutes(app: Express): Promise<Server> {
     await verifyStripeSession(req, res);
   });
 
+  // Manual payment methods (CashApp, Crypto)
+  app.post("/api/payment/manual", async (req, res) => {
+    try {
+      const { paymentMethod, customerName, customerEmail, amount, description } = req.body;
+      
+      if (!["cashapp", "crypto"].includes(paymentMethod)) {
+        return res.status(400).json({ error: "Invalid payment method" });
+      }
+
+      let paymentInstructions = {};
+      
+      if (paymentMethod === "cashapp") {
+        paymentInstructions = {
+          method: "Cash App",
+          cashtag: "$DriftV8",
+          amount: amount,
+          note: `Order for ${description}`,
+        };
+      } else if (paymentMethod === "crypto") {
+        paymentInstructions = {
+          method: "Cryptocurrency",
+          wallet: "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh",
+          network: "Bitcoin (BTC)",
+          amount: amount,
+          note: `Order for ${description}`,
+        };
+      }
+
+      const orderData = {
+        customerName,
+        customerEmail,
+        amount: amount.toString(),
+        paymentMethod: paymentMethod === "cashapp" ? "Cash App" : "Cryptocurrency",
+        description,
+      };
+
+      const order = await storage.createOrder(orderData);
+      
+      await sendOrderConfirmation(
+        order.orderNumber,
+        customerName,
+        customerEmail,
+        amount.toString(),
+        orderData.paymentMethod,
+        description
+      );
+
+      res.json({
+        success: true,
+        order,
+        paymentInstructions,
+      });
+    } catch (error) {
+      console.error("Error processing manual payment:", error);
+      res.status(500).json({ error: "Failed to process payment" });
+    }
+  });
+
   // Orders API
   app.get("/api/orders", async (req, res) => {
     try {
@@ -61,10 +119,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
     try {
       const validatedData = insertOrderSchema.parse(req.body);
       const order = await storage.createOrder(validatedData);
+      
+      await sendOrderConfirmation(
+        order.orderNumber,
+        validatedData.customerName,
+        validatedData.customerEmail,
+        validatedData.amount,
+        validatedData.paymentMethod,
+        validatedData.description
+      );
+      
       res.status(201).json(order);
     } catch (error) {
       console.error("Error creating order:", error);
       res.status(400).json({ error: "Invalid order data" });
+    }
+  });
+
+  app.patch("/api/orders/:id/rating", async (req, res) => {
+    try {
+      const { rating } = req.body;
+      if (typeof rating !== "number" || rating < 1 || rating > 5) {
+        return res.status(400).json({ error: "Rating must be between 1 and 5" });
+      }
+      const order = await storage.updateOrderRating(req.params.id, rating);
+      if (!order) {
+        return res.status(404).json({ error: "Order not found" });
+      }
+      res.json(order);
+    } catch (error) {
+      console.error("Error updating order rating:", error);
+      res.status(500).json({ error: "Failed to update rating" });
     }
   });
 

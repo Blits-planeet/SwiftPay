@@ -1,8 +1,9 @@
 
 import { Resend } from 'resend';
+import { config } from './config';
 
-// Initialize Resend with API key from environment variable
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Initialize Resend with API key from config
+const resend = new Resend(config.resend.apiKey);
 
 export interface EmailOptions {
   to: string;
@@ -121,6 +122,100 @@ DriftV8 Team
 
 ---
 Project V8 Payment Platform
+    `.trim(),
+  });
+}
+
+export async function sendOrderConfirmation(
+  orderNumber: string,
+  customerName: string,
+  customerEmail: string,
+  amount: string,
+  paymentMethod: string,
+  description: string
+): Promise<void> {
+  // Send to customer
+  await sendEmail({
+    to: customerEmail,
+    subject: `Order Confirmation #${orderNumber} - Project V8`,
+    html: `
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+    .container { max-width: 600px; margin: 0 auto; padding: 20px; }
+    .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0; }
+    .content { background: #f9f9f9; padding: 30px; border-radius: 0 0 8px 8px; }
+    .order-details { background: white; padding: 20px; border-radius: 8px; margin: 20px 0; }
+    .detail-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .detail-row:last-child { border-bottom: none; }
+    .total { font-size: 24px; font-weight: bold; color: #667eea; }
+    .footer { text-align: center; margin-top: 30px; color: #666; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Order Confirmed!</h1>
+      <p>Thank you for your purchase</p>
+    </div>
+    <div class="content">
+      <p>Hello ${customerName},</p>
+      <p>Your order has been successfully processed. Here are your order details:</p>
+      
+      <div class="order-details">
+        <div class="detail-row">
+          <span><strong>Order Number:</strong></span>
+          <span>${orderNumber}</span>
+        </div>
+        <div class="detail-row">
+          <span><strong>Description:</strong></span>
+          <span>${description}</span>
+        </div>
+        <div class="detail-row">
+          <span><strong>Payment Method:</strong></span>
+          <span>${paymentMethod}</span>
+        </div>
+        <div class="detail-row">
+          <span><strong>Total Amount:</strong></span>
+          <span class="total">$${amount}</span>
+        </div>
+      </div>
+      
+      <p>We appreciate your business! If you have any questions about your order, please don't hesitate to contact us.</p>
+      
+      <p>Best regards,<br>DriftV8 Team</p>
+      
+      <div class="footer">
+        <p>Project V8 Payment Platform</p>
+        <p>This is an automated confirmation email.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+    `.trim(),
+    text: `
+Hello ${customerName},
+
+Your order has been successfully confirmed!
+
+Order Details:
+--------------
+Order Number: ${orderNumber}
+Description: ${description}
+Payment Method: ${paymentMethod}
+Total Amount: $${amount}
+
+We appreciate your business! If you have any questions about your order, please don't hesitate to contact us.
+
+Best regards,
+DriftV8 Team
+
+---
+Project V8 Payment Platform
+This is an automated confirmation email.
     `.trim(),
   });
 }
