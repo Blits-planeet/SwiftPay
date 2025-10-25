@@ -1,8 +1,8 @@
 
 import { Resend } from 'resend';
 
-// Initialize Resend with API key
-const resend = new Resend('re_4cc7f63c-fe43-4260-9eec-2e0bc42be731');
+// Initialize Resend with API key from environment variable
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export interface EmailOptions {
   to: string;
