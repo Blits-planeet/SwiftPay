@@ -185,10 +185,10 @@ export default function Home() {
               (service, index) => (
                 <Card
                   key={index}
-                  className="p-6 text-center hover-elevate transition-all rounded-xl"
+                  className="group p-6 text-center hover-elevate transition-all duration-300 rounded-2xl border-2 border-transparent hover:border-primary/30 hover:shadow-lg hover:shadow-primary/20 cursor-pointer"
                   data-testid={`card-service-${index}`}
                 >
-                  <h3 className="text-lg font-display font-semibold text-primary">
+                  <h3 className="text-lg font-display font-semibold text-primary group-hover:scale-105 transition-transform">
                     {service}
                   </h3>
                 </Card>
