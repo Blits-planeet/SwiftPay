@@ -57,11 +57,19 @@ const paymentMethods = [
   { id: "crypto", name: "Crypto", icon: Bitcoin, available: true },
 ];
 
+// AI-driven difficulty and time estimation
+interface ProjectEstimate {
+  price: number;
+  difficulty: string;
+  estimatedDays: string;
+  difficultyLevel: number; // 1-5 scale
+}
+
 // AI-driven price estimation logic based on category and description complexity
-function estimatePrice(category: string, description: string): number {
-  // Return 0 if no category or description provided
+function estimateProject(category: string, description: string): ProjectEstimate {
+  // Return default if no category or description provided
   if (!category || !description.trim()) {
-    return 0;
+    return { price: 0, difficulty: "Not assessed", estimatedDays: "N/A", difficultyLevel: 0 };
   }
 
   const baseRates: Record<string, number> = {
@@ -75,7 +83,19 @@ function estimatePrice(category: string, description: string): number {
     "Custom Solution": 100,
   };
 
+  const baseDays: Record<string, number> = {
+    "Discord Bots": 3,
+    "Discord Servers": 1,
+    "Web Development": 7,
+    "Mobile Apps": 14,
+    "Design Services": 2,
+    "Database Setup": 2,
+    "API Integration": 4,
+    "Custom Solution": 5,
+  };
+
   let basePrice = baseRates[category] || 100;
+  let baseDaysEstimate = baseDays[category] || 5;
   const descLower = description.toLowerCase();
   const wordCount = description.trim().split(/\s+/).length;
   
@@ -133,8 +153,9 @@ function estimatePrice(category: string, description: string): number {
   const customCount = customKeywords.filter(kw => descLower.includes(kw)).length;
   if (customCount > 1) difficultyMultiplier *= 1.15;
   
-  // Apply the difficulty multiplier to base price
+  // Apply the difficulty multiplier to base price and days
   basePrice *= difficultyMultiplier;
+  baseDaysEstimate = Math.ceil(baseDaysEstimate * difficultyMultiplier);
   
   // Ensure minimum viable price based on category (if description is too vague)
   const minPrices: Record<string, number> = {
@@ -151,12 +172,56 @@ function estimatePrice(category: string, description: string): number {
   const minPrice = minPrices[category] || 75;
   basePrice = Math.max(basePrice, minPrice);
   
-  return Math.round(basePrice);
+  // Determine difficulty level (1-5 scale)
+  let difficultyLevel = 1;
+  let difficultyText = "Easy";
+  
+  if (difficultyMultiplier >= 2.5) {
+    difficultyLevel = 5;
+    difficultyText = "Very Hard";
+  } else if (difficultyMultiplier >= 1.8) {
+    difficultyLevel = 4;
+    difficultyText = "Hard";
+  } else if (difficultyMultiplier >= 1.3) {
+    difficultyLevel = 3;
+    difficultyText = "Medium";
+  } else if (difficultyMultiplier >= 1.1) {
+    difficultyLevel = 2;
+    difficultyText = "Moderate";
+  }
+  
+  // Format estimated days
+  let estimatedDays = "";
+  if (baseDaysEstimate < 1) {
+    estimatedDays = "< 1 day";
+  } else if (baseDaysEstimate === 1) {
+    estimatedDays = "1 day";
+  } else if (baseDaysEstimate < 7) {
+    estimatedDays = `${baseDaysEstimate} days`;
+  } else if (baseDaysEstimate < 14) {
+    estimatedDays = `1-2 weeks`;
+  } else if (baseDaysEstimate < 30) {
+    estimatedDays = `${Math.ceil(baseDaysEstimate / 7)} weeks`;
+  } else {
+    estimatedDays = `${Math.ceil(baseDaysEstimate / 30)} months`;
+  }
+  
+  return {
+    price: Math.round(basePrice),
+    difficulty: difficultyText,
+    estimatedDays,
+    difficultyLevel
+  };
 }
 
 export default function CustomOrder() {
   const { toast } = useToast();
-  const [estimatedPrice, setEstimatedPrice] = useState(0);
+  const [projectEstimate, setProjectEstimate] = useState<ProjectEstimate>({
+    price: 0,
+    difficulty: "Not assessed",
+    estimatedDays: "N/A",
+    difficultyLevel: 0
+  });
   const [imageFiles, setImageFiles] = useState<File[]>([]);
   
   const form = useForm<CustomOrderFormData>({
@@ -177,9 +242,16 @@ export default function CustomOrder() {
 
   useEffect(() => {
     if (category && description) {
-      const price = estimatePrice(category, description);
-      setEstimatedPrice(price);
-      form.setValue("estimatedPrice", price.toString());
+      const estimate = estimateProject(category, description);
+      setProjectEstimate(estimate);
+      form.setValue("estimatedPrice", estimate.price.toString());
+    } else {
+      setProjectEstimate({
+        price: 0,
+        difficulty: "Not assessed",
+        estimatedDays: "N/A",
+        difficultyLevel: 0
+      });
     }
   }, [category, description, form]);
 
@@ -196,7 +268,12 @@ export default function CustomOrder() {
       });
       form.reset();
       setImageFiles([]);
-      setEstimatedPrice(0);
+      setProjectEstimate({
+        price: 0,
+        difficulty: "Not assessed",
+        estimatedDays: "N/A",
+        difficultyLevel: 0
+      });
     },
     onError: () => {
       toast({
@@ -479,7 +556,7 @@ export default function CustomOrder() {
 
                 <div className="mb-6">
                   <div className="text-4xl font-display font-bold text-primary mb-2">
-                    ${estimatedPrice}
+                    ${projectEstimate.price}
                   </div>
                   <p className="text-sm text-muted-foreground">
                     Excluding VAT/BTW
@@ -494,22 +571,39 @@ export default function CustomOrder() {
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-muted-foreground">Complexity:</span>
+                    <span className="text-muted-foreground">Difficulty:</span>
                     <span className="font-medium">
-                      {!category || !description
-                        ? "Not assessed"
-                        : estimatedPrice > 300
-                        ? "Very High"
-                        : estimatedPrice > 200
-                        ? "High"
-                        : estimatedPrice > 100
-                        ? "Medium"
-                        : "Standard"}
+                      {projectEstimate.difficulty}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Est. Time:</span>
+                    <span className="font-medium">
+                      {projectEstimate.estimatedDays}
                     </span>
                   </div>
                 </div>
 
                 <div className="mt-6 pt-6 border-t">
+                  <div className="bg-primary/5 rounded-lg p-4 mb-4">
+                    <h4 className="text-sm font-semibold mb-2 flex items-center gap-2">
+                      <Info className="h-4 w-4 text-primary" />
+                      AI Assessment
+                    </h4>
+                    <p className="text-xs text-muted-foreground">
+                      {projectEstimate.difficultyLevel === 0 
+                        ? "Add project details to get an AI-powered difficulty and time estimate."
+                        : projectEstimate.difficultyLevel === 1
+                        ? "This looks like a straightforward project! Should be quick to implement."
+                        : projectEstimate.difficultyLevel === 2
+                        ? "A moderate project with some complexity. Achievable with standard development."
+                        : projectEstimate.difficultyLevel === 3
+                        ? "A medium complexity project requiring careful planning and execution."
+                        : projectEstimate.difficultyLevel === 4
+                        ? "This is a challenging project with advanced requirements and integrations."
+                        : "This is a very complex project requiring extensive development time and expertise."}
+                    </p>
+                  </div>
                   <p className="text-xs text-muted-foreground">
                     This is an estimated price based on the information provided. 
                     You'll receive a detailed quote via email at custom@driftV8.xyz

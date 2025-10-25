@@ -11,37 +11,37 @@ export default function Home() {
       icon: Shield,
       title: "Secure Payments",
       description: "Industry-standard security for all transactions",
-      gradient: "from-blue-500/20 to-cyan-500/20",
+      gradient: "from-primary/5 to-primary/10",
     },
     {
       icon: Zap,
       title: "Fast Delivery",
       description: "Quick turnaround on all custom projects",
-      gradient: "from-yellow-500/20 to-orange-500/20",
+      gradient: "from-primary/5 to-primary/10",
     },
     {
       icon: CreditCard,
       title: "Flexible Options",
       description: "Multiple payment methods supported",
-      gradient: "from-purple-500/20 to-pink-500/20",
+      gradient: "from-primary/5 to-primary/10",
     },
     {
       icon: Code,
       title: "Expert Development",
       description: "Professional code quality and best practices",
-      gradient: "from-green-500/20 to-emerald-500/20",
+      gradient: "from-primary/5 to-primary/10",
     },
     {
       icon: Layers,
       title: "Full Stack Solutions",
       description: "Complete end-to-end project development",
-      gradient: "from-red-500/20 to-primary/20",
+      gradient: "from-primary/5 to-primary/10",
     },
     {
       icon: Sparkles,
       title: "Custom Solutions",
       description: "Tailored to your specific requirements",
-      gradient: "from-indigo-500/20 to-violet-500/20",
+      gradient: "from-primary/5 to-primary/10",
     },
   ];
 
@@ -140,8 +140,14 @@ export default function Home() {
         </section>
 
       {/* Features Section */}
-      <section className="py-24 px-4 relative">
+      <section className="py-24 px-4 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-card/30 to-background"></div>
+        
+        {/* Floating Widget Effects */}
+        <div className="absolute top-10 left-20 w-64 h-64 bg-primary/15 rounded-full blur-3xl animate-float pointer-events-none"></div>
+        <div className="absolute bottom-10 right-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-float-delayed pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse-slow pointer-events-none"></div>
+        
         <div className="relative max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
@@ -158,7 +164,7 @@ export default function Home() {
                 className="group relative p-8 hover-elevate transition-all duration-300 overflow-hidden border-2 border-transparent hover:border-primary/30 rounded-2xl hover:shadow-lg hover:shadow-primary/20 cursor-pointer"
                 data-testid={`card-feature-${index}`}
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${index === 1 ? 'from-primary/5 to-primary/10' : feature.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
+                <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
                 <div className="relative">
                   <div className="inline-flex p-3 rounded-2xl bg-primary/10 mb-4 group-hover:bg-primary/20 transition-all group-hover:scale-110 duration-300">
                     <feature.icon className="h-8 w-8 text-primary" />
