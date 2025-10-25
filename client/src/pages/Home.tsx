@@ -203,7 +203,7 @@ export default function Home() {
         <div className="absolute bottom-10 right-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-float-delayed pointer-events-none"></div>
         
         <div className="relative max-w-6xl mx-auto">
-          <div className="text-center mb-12">
+          <div className="text-center mb-8">
             <button
               onClick={() => setDonationDialogOpen(true)}
               className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-primary/15 via-primary/10 to-primary/15 border-2 border-primary/30 shadow-xl shadow-primary/20 hover-elevate animate-float-badge backdrop-blur-md transition-all cursor-pointer"
@@ -216,6 +216,9 @@ export default function Home() {
             <p className="text-sm text-muted-foreground mt-4 max-w-xl mx-auto">
               Support the development of Project V8 and help us continue creating amazing tools
             </p>
+            
+            {/* Animated Divider Line */}
+            <div className="h-0.5 w-32 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full mt-6 mb-6 mx-auto animate-shimmer"></div>
           </div>
 
           <div className="max-w-2xl mx-auto">
