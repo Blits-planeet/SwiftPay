@@ -53,8 +53,6 @@ const categories = [
 const paymentMethods = [
   { id: "stripe", name: "Credit Card", icon: CreditCard, available: true },
   { id: "paypal", name: "PayPal", icon: SiPaypal, available: true },
-  { id: "cashapp", name: "Cash App", icon: Wallet, available: true },
-  { id: "crypto", name: "Crypto", icon: Bitcoin, available: true },
 ];
 
 // AI-driven difficulty and time estimation
@@ -148,8 +146,8 @@ export default function CustomOrder() {
     mutationFn: async (data: CustomOrderFormData) => {
       const paymentMethod = data.paymentMethod;
       
-      // For Stripe payments (card, cashapp, crypto), redirect to Stripe Checkout
-      if (paymentMethod === "stripe" || paymentMethod === "cashapp" || paymentMethod === "crypto") {
+      // For Stripe payments (card), redirect to Stripe Checkout
+      if (paymentMethod === "stripe") {
         const response = await apiRequest("POST", "/stripe/create-checkout-session", {
           amount: data.estimatedPrice,
           currency: "usd",
@@ -187,7 +185,7 @@ export default function CustomOrder() {
     onSuccess: (_, variables) => {
       // Only show success message if not redirecting to Stripe/PayPal
       const paymentMethod = variables.paymentMethod;
-      if (paymentMethod !== "stripe" && paymentMethod !== "cashapp" && paymentMethod !== "crypto" && paymentMethod !== "paypal") {
+      if (paymentMethod !== "stripe" && paymentMethod !== "paypal") {
         toast({
           title: "Custom Order Submitted!",
           description: "You'll receive a confirmation email shortly.",
