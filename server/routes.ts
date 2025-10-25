@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertOrderSchema, insertCustomOrderSchema, insertContactSubmissionSchema, insertCartItemSchema } from "@shared/schema";
+import { insertOrderSchema, insertCustomOrderSchema, insertContactSubmissionSchema, insertCartItemSchema, insertDonationSchema } from "@shared/schema";
 import { sendContactNotification, sendCustomOrderNotification, sendOrderConfirmation } from "./email";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
 import { createStripeCheckoutSession, verifyStripeSession, getStripePublishableKey } from "./stripe";
@@ -369,6 +369,29 @@ Respond ONLY with valid JSON in this exact format:
     } catch (error) {
       console.error("Error creating contact submission:", error);
       res.status(400).json({ error: "Invalid contact data" });
+    }
+  });
+
+  // Donations API
+  app.get("/api/donations/leaderboard", async (req, res) => {
+    try {
+      const donations = await storage.getDonations();
+      const leaderboard = donations.slice(0, 10);
+      res.json(leaderboard);
+    } catch (error) {
+      console.error("Error fetching donation leaderboard:", error);
+      res.status(500).json({ error: "Failed to fetch donation leaderboard" });
+    }
+  });
+
+  app.post("/api/donations", async (req, res) => {
+    try {
+      const validatedData = insertDonationSchema.parse(req.body);
+      const donation = await storage.createDonation(validatedData);
+      res.status(201).json(donation);
+    } catch (error) {
+      console.error("Error creating donation:", error);
+      res.status(400).json({ error: "Invalid donation data" });
     }
   });
 
