@@ -42,18 +42,35 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
+      // Category-specific price ranges
+      const categoryRanges: { [key: string]: string } = {
+        "Discord Bots": "$50-$300",
+        "Discord Servers": "$30-$150",
+        "Web Development": "$100-$500",
+        "Mobile Apps": "$200-$700 (capped at $500)",
+        "Design Services": "$25-$200",
+        "Database Setup": "$50-$250",
+        "API Integration": "$40-$200",
+        "Custom Solution": "$100-$600 (capped at $500)"
+      };
+
+      const priceRange = categoryRanges[category] || "$0-$500";
+
       const prompt = `You are a professional software development pricing expert. Analyze this project request and provide a realistic price estimate in USD.
 
 Category: ${category}
+Typical Range: ${priceRange}
 Description: ${description}
 
-Based on the project complexity, required skills, time investment, and current market rates, provide an honest assessment. Consider:
-- Simple tasks may be free or very low cost ($0-$50)
-- Standard features typically range $50-$200
-- Complex integrations and custom solutions $200-$500
-- Maximum budget cap is $500
+IMPORTANT: Read the description CAREFULLY before pricing. Start your assessment from $0 and increase based ONLY on what the user actually needs:
 
-Your estimate should reflect the actual work required. Don't inflate prices - be fair and realistic.
+- Very simple requests (basic questions, minor tweaks): $0-$25
+- Simple tasks (basic features, standard implementations): $25-$75
+- Standard projects (typical features with some complexity): $75-$200
+- Complex projects (advanced features, integrations): $200-$400
+- Very complex projects (extensive development, multiple integrations): $400-$500
+
+Maximum budget cap is $500. Be honest and fair - don't overcharge for simple requests.
 
 Respond ONLY with valid JSON in this exact format:
 {
@@ -62,6 +79,9 @@ Respond ONLY with valid JSON in this exact format:
   "estimatedDays": "<time estimate>",
   "difficultyLevel": <1-5>
 }`;
+
+      // Add delay to show AI is processing (improves UX)
+      await new Promise(resolve => setTimeout(resolve, 1500));
 
       const aiResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",

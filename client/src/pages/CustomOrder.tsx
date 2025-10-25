@@ -100,6 +100,7 @@ export default function CustomOrder() {
     estimatedDays: "N/A",
     difficultyLevel: 0
   });
+  const [isEstimating, setIsEstimating] = useState(false);
   const [imageFiles, setImageFiles] = useState<File[]>([]);
   
   const form = useForm<CustomOrderFormData>({
@@ -121,9 +122,11 @@ export default function CustomOrder() {
   useEffect(() => {
     const getEstimate = async () => {
       if (category && description && description.trim().length >= 10) {
+        setIsEstimating(true);
         const estimate = await estimateProject(category, description);
         setProjectEstimate(estimate);
         form.setValue("estimatedPrice", estimate.price.toString());
+        setIsEstimating(false);
       } else {
         setProjectEstimate({
           price: 0,
@@ -132,6 +135,7 @@ export default function CustomOrder() {
           difficultyLevel: 0
         });
         form.setValue("estimatedPrice", "0");
+        setIsEstimating(false);
       }
     };
     
@@ -441,10 +445,14 @@ export default function CustomOrder() {
 
                 <div className="mb-6">
                   <div className="text-4xl font-display font-bold text-primary mb-2">
-                    ${projectEstimate.price}
+                    {isEstimating ? (
+                      <span className="animate-pulse">Analyzing...</span>
+                    ) : (
+                      `$${projectEstimate.price}`
+                    )}
                   </div>
                   <p className="text-sm text-muted-foreground">
-                    Excluding VAT/BTW
+                    {isEstimating ? "AI is reviewing your project" : "Excluding VAT/BTW"}
                   </p>
                 </div>
 
