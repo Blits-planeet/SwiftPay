@@ -384,14 +384,118 @@ Respond ONLY with valid JSON in this exact format:
     }
   });
 
-  app.post("/api/donations", async (req, res) => {
+  app.post("/stripe/create-donation-checkout", async (req, res) => {
     try {
-      const validatedData = insertDonationSchema.parse(req.body);
-      const donation = await storage.createDonation(validatedData);
-      res.status(201).json(donation);
+      const { donorName, donorEmail, amount, message } = req.body;
+
+      if (!amount || isNaN(parseFloat(amount)) || parseFloat(amount) < 1) {
+        return res.status(400).json({
+          error: "Invalid amount. Minimum donation is $1.",
+        });
+      }
+
+      const Stripe = await import("stripe");
+      const stripe = new Stripe.default(process.env.STRIPE_SECRET_KEY!, {
+        apiVersion: "2025-09-30.clover",
+      });
+
+      const session = await stripe.checkout.sessions.create({
+        payment_method_types: ["card", "cashapp", "link"],
+        line_items: [
+          {
+            price_data: {
+              currency: "usd",
+              product_data: {
+                name: `Donation from ${donorName}`,
+                description: "Support Project V8 development",
+              },
+              unit_amount: Math.round(parseFloat(amount) * 100),
+            },
+            quantity: 1,
+          },
+        ],
+        mode: "payment",
+        success_url: `${process.env.BASE_URL || "http://localhost:5000"}/stripe/donation-success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${process.env.BASE_URL || "http://localhost:5000"}/?donation_cancelled=true`,
+        customer_email: donorEmail,
+        metadata: {
+          type: "donation",
+          donorName,
+          donorEmail,
+          amount: amount.toString(),
+          message: message || "",
+        },
+      });
+
+      res.json({ sessionId: session.id, url: session.url });
     } catch (error) {
-      console.error("Error creating donation:", error);
-      res.status(400).json({ error: "Invalid donation data" });
+      console.error("Error creating donation checkout:", error);
+      res.status(500).json({ error: "Failed to create donation checkout" });
+    }
+  });
+
+  app.get("/stripe/donation-success", async (req, res) => {
+    try {
+      const { session_id } = req.query;
+
+      if (!session_id || typeof session_id !== "string") {
+        return res.redirect("/?donation_error=missing_session");
+      }
+
+      // Check idempotency - prevent duplicate donations from same session
+      const alreadyProcessed = await storage.isEventProcessed(`donation_${session_id}`);
+      if (alreadyProcessed) {
+        return res.redirect("/?donation_success=true");
+      }
+
+      const Stripe = await import("stripe");
+      const stripe = new Stripe.default(process.env.STRIPE_SECRET_KEY!, {
+        apiVersion: "2025-09-30.clover",
+      });
+
+      const session = await stripe.checkout.sessions.retrieve(session_id, {
+        expand: ["payment_intent", "line_items"],
+      });
+
+      // Verify payment is complete and this is a donation session
+      if (
+        session.payment_status !== "paid" ||
+        session.metadata?.type !== "donation" ||
+        !session.metadata?.donorName ||
+        !session.metadata?.donorEmail
+      ) {
+        return res.redirect("/?donation_error=payment_failed");
+      }
+
+      // Get the actual paid amount from Stripe (not from metadata which could be tampered)
+      const amountPaid = session.amount_total ? (session.amount_total / 100).toFixed(2) : "0";
+
+      // Validate donor information from metadata
+      const donationData = {
+        donorName: session.metadata.donorName,
+        donorEmail: session.metadata.donorEmail,
+        amount: amountPaid,
+        message: session.metadata.message || "",
+      };
+
+      try {
+        // Validate using schema
+        const validatedData = insertDonationSchema.parse(donationData);
+        
+        // Create donation record
+        await storage.createDonation(validatedData);
+        
+        // Mark as processed to prevent duplicates
+        await storage.markEventProcessed(`donation_${session_id}`);
+        
+        res.redirect("/?donation_success=true");
+      } catch (error) {
+        console.error("Error saving donation:", error);
+        res.redirect("/?donation_error=save_failed");
+      }
+    } catch (error) {
+      console.error("Error processing donation success:", error);
+      res.redirect("/?donation_error=processing_failed");
     }
   });
 
