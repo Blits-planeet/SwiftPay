@@ -21,7 +21,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         });
       }
 
-      const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+      const GROQ_API_KEY = process.env.GROQ_API_KEY;
       
       // Simple fallback pricing based on description length and category
       const calculateFallbackPrice = (cat: string, desc: string) => {
@@ -31,7 +31,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return Math.round(basePrice * lengthMultiplier * categoryMultiplier);
       };
       
-      if (!OPENAI_API_KEY) {
+      if (!GROQ_API_KEY) {
         // Fallback if no API key
         const price = calculateFallbackPrice(category, description);
         return res.json({
@@ -61,14 +61,14 @@ Respond ONLY with valid JSON in this exact format:
   "difficultyLevel": <number>
 }`;
 
-      const aiResponse = await fetch("https://api.openai.com/v1/chat/completions", {
+      const aiResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Authorization": `Bearer ${OPENAI_API_KEY}`
+          "Authorization": `Bearer ${GROQ_API_KEY}`
         },
         body: JSON.stringify({
-          model: "gpt-3.5-turbo",
+          model: "llama-3.3-70b-versatile",
           messages: [{ role: "user", content: prompt }],
           temperature: 0.7,
           max_tokens: 200
@@ -77,8 +77,8 @@ Respond ONLY with valid JSON in this exact format:
 
       if (!aiResponse.ok) {
         const errorText = await aiResponse.text();
-        console.error("OpenAI API error:", aiResponse.status, errorText);
-        throw new Error(`OpenAI API error: ${aiResponse.status} - ${errorText}`);
+        console.error("Groq API error:", aiResponse.status, errorText);
+        throw new Error(`Groq API error: ${aiResponse.status} - ${errorText}`);
       }
 
       const aiData = await aiResponse.json();
