@@ -106,7 +106,8 @@ function estimateProject(category: string, description: string): ProjectEstimate
   if (wordCount > 150) difficultyMultiplier *= 1.6;
   else if (wordCount > 100) difficultyMultiplier *= 1.4;
   else if (wordCount > 50) difficultyMultiplier *= 1.2;
-  else if (wordCount < 20) difficultyMultiplier *= 0.9; // Simple/vague requirements
+  else if (wordCount < 5) difficultyMultiplier *= 0.5; // Extremely vague - single words or very short
+  else if (wordCount < 20) difficultyMultiplier *= 0.7; // Simple/vague requirements
   
   // Technical complexity keywords
   const highComplexityKeywords = [

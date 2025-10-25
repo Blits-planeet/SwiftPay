@@ -77,7 +77,7 @@ export default function Home() {
         <div className="relative max-w-4xl mx-auto w-full">
           <div className="text-center">
               <div className="mb-10">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black mb-6 tracking-wide animate-fade-in-up leading-tight">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black mb-6 tracking-wide animate-fade-in-up leading-relaxed">
                   <span className="inline-block text-foreground drop-shadow-md hover:scale-105 transition-transform bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground to-foreground/80" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.08em'}}>Project</span>{" "}
                   <span className="inline-block text-primary drop-shadow-2xl animate-glow bg-gradient-to-br from-primary via-primary to-primary/70 bg-clip-text" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.08em', textShadow: '0 0 40px rgba(220, 38, 38, 0.4)'}}>V8</span>
                 </h1>
@@ -87,10 +87,14 @@ export default function Home() {
                 <div className="flex flex-col items-center mb-8">
                   <Popover>
                     <PopoverTrigger asChild>
-                      <button className="text-xl sm:text-2xl font-display font-bold mb-4 tracking-wide animate-fade-in-up animation-delay-200 cursor-pointer hover:opacity-80 transition-opacity" style={{fontFamily: "'Outfit', sans-serif"}}>
+                      <button className="text-xl sm:text-2xl font-display font-bold mb-8 tracking-wide animate-fade-in-up animation-delay-200 cursor-pointer hover:opacity-80 transition-opacity relative" style={{fontFamily: "'Outfit', sans-serif"}}>
                         <span className="text-muted-foreground/70">Made By</span>{" "}
                         <span className="text-foreground hover:text-foreground/80 transition-colors">Drift</span>
                         <span className="text-primary font-black drop-shadow-lg">V8</span>
+                        <svg className="absolute -right-12 top-1/2 -translate-y-1/2 w-10 h-10 text-primary/60 animate-pulse" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
+                          <path d="M 20 50 Q 30 20, 50 20 Q 70 20, 80 50 Q 70 80, 50 80 Q 40 80, 35 70" />
+                          <path d="M 35 70 L 30 80 M 35 70 L 42 75" />
+                        </svg>
                       </button>
                     </PopoverTrigger>
                     <PopoverContent className="w-64 p-4">
