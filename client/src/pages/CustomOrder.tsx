@@ -57,8 +57,13 @@ const paymentMethods = [
   { id: "crypto", name: "Crypto", icon: Bitcoin, available: true },
 ];
 
-// Price estimation logic based on category and description complexity
+// AI-driven price estimation logic based on category and description complexity
 function estimatePrice(category: string, description: string): number {
+  // Return 0 if no category or description provided
+  if (!category || !description.trim()) {
+    return 0;
+  }
+
   const baseRates: Record<string, number> = {
     "Discord Bots": 75,
     "Discord Servers": 35,
@@ -71,35 +76,87 @@ function estimatePrice(category: string, description: string): number {
   };
 
   let basePrice = baseRates[category] || 100;
-  
-  // Adjust based on description length/complexity
+  const descLower = description.toLowerCase();
   const wordCount = description.trim().split(/\s+/).length;
-  if (wordCount > 100) basePrice *= 1.4;
-  else if (wordCount > 50) basePrice *= 1.2;
   
-  // Add some variance
-  const complexityKeywords = [
-    "advanced",
-    "complex",
-    "integration",
-    "custom",
-    "multiple",
-    "database",
-    "authentication",
-    "real-time",
+  // AI-like difficulty assessment
+  let difficultyMultiplier = 1.0;
+  
+  // Length-based complexity (more detailed requirements = more complex)
+  if (wordCount > 150) difficultyMultiplier *= 1.6;
+  else if (wordCount > 100) difficultyMultiplier *= 1.4;
+  else if (wordCount > 50) difficultyMultiplier *= 1.2;
+  else if (wordCount < 20) difficultyMultiplier *= 0.9; // Simple/vague requirements
+  
+  // Technical complexity keywords
+  const highComplexityKeywords = [
+    "machine learning", "ai", "artificial intelligence", "neural network",
+    "blockchain", "cryptocurrency", "scalable", "microservices",
+    "real-time sync", "websocket", "video streaming", "live chat",
+    "payment gateway", "stripe integration", "paypal integration",
+    "oauth", "saml", "sso", "single sign-on", "multi-factor",
   ];
-  const hasComplexity = complexityKeywords.some((keyword) =>
-    description.toLowerCase().includes(keyword)
-  );
+  const mediumComplexityKeywords = [
+    "advanced", "complex", "integration", "api", "database",
+    "authentication", "real-time", "dashboard", "admin panel",
+    "user management", "notifications", "email", "automated",
+    "responsive", "mobile-friendly", "cross-platform",
+  ];
+  const multipleKeywords = [
+    "multiple", "various", "several", "many", "different",
+    "integrate", "connect", "combine", "merge",
+  ];
   
-  if (hasComplexity) basePrice *= 1.2;
+  // Count keyword matches
+  const highComplexityCount = highComplexityKeywords.filter(kw => descLower.includes(kw)).length;
+  const mediumComplexityCount = mediumComplexityKeywords.filter(kw => descLower.includes(kw)).length;
+  const multipleCount = multipleKeywords.filter(kw => descLower.includes(kw)).length;
+  
+  // Apply complexity multipliers
+  if (highComplexityCount > 0) difficultyMultiplier *= 1.3 + (highComplexityCount * 0.1);
+  if (mediumComplexityCount > 2) difficultyMultiplier *= 1.15 + (mediumComplexityCount * 0.05);
+  if (multipleCount > 1) difficultyMultiplier *= 1.1;
+  
+  // Feature count estimation (mentions of features/requirements)
+  const featureIndicators = descLower.match(/\b(feature|function|need|want|require|should|must|include)\b/g);
+  if (featureIndicators && featureIndicators.length > 5) {
+    difficultyMultiplier *= 1.15;
+  }
+  
+  // Timeline urgency (rush jobs cost more)
+  const urgentKeywords = ["urgent", "asap", "quickly", "fast", "rush", "immediately", "soon"];
+  const hasUrgency = urgentKeywords.some(kw => descLower.includes(kw));
+  if (hasUrgency) difficultyMultiplier *= 1.25;
+  
+  // Custom/unique requirements
+  const customKeywords = ["custom", "unique", "bespoke", "tailored", "specific"];
+  const customCount = customKeywords.filter(kw => descLower.includes(kw)).length;
+  if (customCount > 1) difficultyMultiplier *= 1.15;
+  
+  // Apply the difficulty multiplier to base price
+  basePrice *= difficultyMultiplier;
+  
+  // Ensure minimum viable price based on category (if description is too vague)
+  const minPrices: Record<string, number> = {
+    "Discord Bots": 50,
+    "Discord Servers": 25,
+    "Web Development": 100,
+    "Mobile Apps": 200,
+    "Design Services": 35,
+    "Database Setup": 75,
+    "API Integration": 100,
+    "Custom Solution": 75,
+  };
+  
+  const minPrice = minPrices[category] || 75;
+  basePrice = Math.max(basePrice, minPrice);
   
   return Math.round(basePrice);
 }
 
 export default function CustomOrder() {
   const { toast } = useToast();
-  const [estimatedPrice, setEstimatedPrice] = useState(100);
+  const [estimatedPrice, setEstimatedPrice] = useState(0);
   const [imageFiles, setImageFiles] = useState<File[]>([]);
   
   const form = useForm<CustomOrderFormData>({
@@ -109,7 +166,7 @@ export default function CustomOrder() {
       customerEmail: "",
       category: "",
       description: "",
-      estimatedPrice: "100",
+      estimatedPrice: "0",
       paymentMethod: "",
       imageUrls: [],
     },
@@ -139,7 +196,7 @@ export default function CustomOrder() {
       });
       form.reset();
       setImageFiles([]);
-      setEstimatedPrice(100);
+      setEstimatedPrice(0);
     },
     onError: () => {
       toast({
@@ -439,9 +496,13 @@ export default function CustomOrder() {
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Complexity:</span>
                     <span className="font-medium">
-                      {description.length > 200
+                      {!category || !description
+                        ? "Not assessed"
+                        : estimatedPrice > 300
+                        ? "Very High"
+                        : estimatedPrice > 200
                         ? "High"
-                        : description.length > 100
+                        : estimatedPrice > 100
                         ? "Medium"
                         : "Standard"}
                     </span>
