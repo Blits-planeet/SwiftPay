@@ -36,8 +36,12 @@ export function Navigation() {
             {navItems.map((item) => (
               <Link key={item.path} href={item.path}>
                 <Button
-                  variant={location === item.path ? "default" : "secondary"}
-                  className={location === item.path ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" : "bg-primary/90 text-primary-foreground hover:bg-primary"}
+                  variant="ghost"
+                  className={`hover-elevate transition-all duration-300 border-2 ${
+                    location === item.path 
+                      ? "border-primary/30 bg-primary/5" 
+                      : "border-transparent hover:border-primary/30 hover:bg-primary/5"
+                  }`}
                   data-testid={`link-${item.label.toLowerCase().replace(" ", "-")}`}
                 >
                   {item.label}
@@ -67,8 +71,12 @@ export function Navigation() {
             {navItems.map((item) => (
               <Link key={item.path} href={item.path}>
                 <Button
-                  variant={location === item.path ? "default" : "secondary"}
-                  className={`w-full justify-start ${location === item.path ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" : "bg-primary/90 text-primary-foreground hover:bg-primary"}`}
+                  variant="ghost"
+                  className={`w-full justify-start hover-elevate transition-all duration-300 border-2 ${
+                    location === item.path 
+                      ? "border-primary/30 bg-primary/5" 
+                      : "border-transparent hover:border-primary/30 hover:bg-primary/5"
+                  }`}
                   onClick={() => setMobileMenuOpen(false)}
                   data-testid={`link-mobile-${item.label.toLowerCase().replace(" ", "-")}`}
                 >
