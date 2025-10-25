@@ -18,11 +18,11 @@ export function Navigation() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-primary/20 shadow-sm shadow-primary/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-24">
-          <Link href="/" className="flex items-center space-x-2 group py-5">
-            <span className="text-2xl sm:text-3xl font-display font-bold transition-all leading-normal">
-              <span className="text-foreground group-hover:text-foreground/80 transition-colors">Project</span>{" "}
-              <span className="text-primary group-hover:text-primary/90 transition-colors">V8</span>
+        <div className="flex items-center justify-between h-28">
+          <Link href="/" className="flex items-center space-x-2 group py-6 overflow-visible">
+            <span className="text-3xl sm:text-4xl font-display font-bold transition-all leading-loose overflow-visible inline-block">
+              <span className="text-foreground group-hover:text-foreground/80 transition-colors overflow-visible inline-block">Project</span>{" "}
+              <span className="text-primary group-hover:text-primary/90 transition-colors overflow-visible inline-block">V8</span>
             </span>
           </Link>
 
