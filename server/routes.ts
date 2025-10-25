@@ -62,15 +62,29 @@ Category: ${category}
 Typical Range: ${priceRange}
 Description: ${description}
 
-IMPORTANT: Read the description CAREFULLY before pricing. Start your assessment from $0 and increase based ONLY on what the user actually needs:
+CRITICAL PRICING RULES - Read the description VERY carefully:
 
-- Very simple requests (basic questions, minor tweaks): $0-$25
-- Simple tasks (basic features, standard implementations): $25-$75
-- Standard projects (typical features with some complexity): $75-$200
-- Complex projects (advanced features, integrations): $200-$400
-- Very complex projects (extensive development, multiple integrations): $400-$500
+1. DO NOT overcharge for standard/common features
+2. Many Discord bots with moderation + music + leveling = $50-$150 (NOT $200+)
+3. Basic websites with standard features = $75-$150 (NOT $300+)
+4. Price based on ACTUAL complexity, not feature count
 
-Maximum budget cap is $500. Be honest and fair - don't overcharge for simple requests.
+EXAMPLES OF REALISTIC PRICING:
+- "Discord bot with moderation, roles, logging" = $50-$100 (standard bot)
+- "Discord bot with moderation, music, leveling, games" = $75-$150 (feature-rich bot)
+- "Basic website with contact form" = $50-$100
+- "E-commerce site with payment processing" = $150-$300
+- "Custom ML/AI integration with unique algorithm" = $300-$500
+
+PRICING TIERS:
+- $0-$25: Tiny tweaks, simple questions, basic configs
+- $25-$75: Simple standard projects (basic Discord bot, simple webpage)
+- $75-$150: Standard projects with common features (moderation bot, basic web app)
+- $150-$250: Above-average complexity (custom integrations, unique features)
+- $250-$400: High complexity (advanced custom systems, multiple integrations)
+- $400-$500: RARE - Very complex custom development (AI/ML, complex architecture)
+
+Be FAIR and HONEST. Don't inflate prices!
 
 Respond ONLY with valid JSON in this exact format:
 {
