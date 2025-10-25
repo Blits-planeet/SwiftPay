@@ -410,7 +410,7 @@ export default function CustomOrder() {
                     type="submit"
                     size="lg"
                     className="w-full"
-                    disabled={submitMutation.isPending || projectEstimate.price === 0}
+                    disabled={submitMutation.isPending}
                     data-testid="button-submit-order"
                   >
                     {submitMutation.isPending ? "Processing..." : "Pay Now"}
