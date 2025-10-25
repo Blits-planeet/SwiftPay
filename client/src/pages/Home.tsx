@@ -200,17 +200,17 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { name: "Discord Bots", icon: Bot, description: "Custom automated bots" },
-              { name: "Discord Servers", icon: Server, description: "Professional server setups" },
-              { name: "Web Development", icon: Globe, description: "Modern web applications" },
-              { name: "Custom Solutions", icon: Wrench, description: "Tailored to your needs" }
+              { name: "Discord Bots", icon: Bot, description: "Custom automated bots", gradient: "from-primary/5 to-primary/10" },
+              { name: "Discord Servers", icon: Server, description: "Professional server setups", gradient: "from-primary/5 to-primary/10" },
+              { name: "Web Development", icon: Globe, description: "Modern web applications", gradient: "from-primary/5 to-primary/10" },
+              { name: "Custom Solutions", icon: Wrench, description: "Tailored to your needs", gradient: "from-primary/5 to-primary/10" }
             ].map((service, index) => (
               <Card
                 key={index}
                 className="group relative p-8 hover-elevate transition-all duration-300 overflow-hidden border-2 border-transparent hover:border-primary/30 rounded-2xl hover:shadow-lg hover:shadow-primary/20 cursor-pointer"
                 data-testid={`card-service-${index}`}
               >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                <div className={`absolute inset-0 bg-gradient-to-br ${service.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
                 <div className="relative text-center">
                   <div className="inline-flex p-3 rounded-2xl bg-primary/10 mb-4 group-hover:bg-primary/20 transition-all group-hover:scale-110 duration-300">
                     <service.icon className="h-8 w-8 text-primary" />

@@ -107,8 +107,8 @@ export function Navigation() {
             {navItems.map((item) => (
               <Link key={item.path} href={item.path}>
                 <Button
-                  variant={location === item.path ? "secondary" : "ghost"}
-                  className={location === item.path ? "bg-primary/10 text-primary shadow-sm shadow-primary/20" : ""}
+                  variant={location === item.path ? "default" : "secondary"}
+                  className={location === item.path ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" : "bg-primary/90 text-primary-foreground hover:bg-primary"}
                   data-testid={`link-${item.label.toLowerCase().replace(" ", "-")}`}
                 >
                   {item.label}
@@ -138,8 +138,8 @@ export function Navigation() {
             {navItems.map((item) => (
               <Link key={item.path} href={item.path}>
                 <Button
-                  variant={location === item.path ? "secondary" : "ghost"}
-                  className={`w-full justify-start ${location === item.path ? "bg-primary/10 text-primary shadow-sm shadow-primary/20" : ""}`}
+                  variant={location === item.path ? "default" : "secondary"}
+                  className={`w-full justify-start ${location === item.path ? "bg-primary text-primary-foreground shadow-lg shadow-primary/30" : "bg-primary/90 text-primary-foreground hover:bg-primary"}`}
                   onClick={() => setMobileMenuOpen(false)}
                   data-testid={`link-mobile-${item.label.toLowerCase().replace(" ", "-")}`}
                 >
