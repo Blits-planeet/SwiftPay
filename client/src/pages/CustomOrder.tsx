@@ -146,23 +146,61 @@ export default function CustomOrder() {
 
   const submitMutation = useMutation({
     mutationFn: async (data: CustomOrderFormData) => {
-      // In a real app, we'd upload images to cloud storage first
-      // For now, we'll just pass the form data
+      const paymentMethod = data.paymentMethod;
+      
+      // For Stripe payments (card, cashapp, crypto), redirect to Stripe Checkout
+      if (paymentMethod === "stripe" || paymentMethod === "cashapp" || paymentMethod === "crypto") {
+        const response = await apiRequest("POST", "/stripe/create-checkout-session", {
+          amount: data.estimatedPrice,
+          currency: "usd",
+          description: `${data.category} - ${data.description.substring(0, 100)}`,
+          customerEmail: data.customerEmail,
+          customerName: data.customerName,
+        });
+        
+        // Save the custom order before redirecting
+        await apiRequest("POST", "/api/custom-orders", data);
+        
+        // Redirect to Stripe Checkout
+        if (response.url) {
+          window.location.href = response.url;
+        }
+        
+        return response;
+      }
+      
+      // For PayPal, we'll handle separately (existing PayPal integration)
+      if (paymentMethod === "paypal") {
+        // Save order first, then redirect to PayPal
+        await apiRequest("POST", "/api/custom-orders", data);
+        // PayPal integration would go here
+        toast({
+          title: "Redirecting to PayPal",
+          description: "Please wait while we redirect you to PayPal checkout...",
+        });
+        return {};
+      }
+      
+      // Fallback: just save the order
       return apiRequest("POST", "/api/custom-orders", data);
     },
-    onSuccess: () => {
-      toast({
-        title: "Custom Order Submitted!",
-        description: "You'll receive a confirmation email at custom@driftV8.xyz",
-      });
-      form.reset();
-      setImageFiles([]);
-      setProjectEstimate({
-        price: 0,
-        difficulty: "Not assessed",
-        estimatedDays: "N/A",
-        difficultyLevel: 0
-      });
+    onSuccess: (_, variables) => {
+      // Only show success message if not redirecting to Stripe/PayPal
+      const paymentMethod = variables.paymentMethod;
+      if (paymentMethod !== "stripe" && paymentMethod !== "cashapp" && paymentMethod !== "crypto" && paymentMethod !== "paypal") {
+        toast({
+          title: "Custom Order Submitted!",
+          description: "You'll receive a confirmation email shortly.",
+        });
+        form.reset();
+        setImageFiles([]);
+        setProjectEstimate({
+          price: 0,
+          difficulty: "Not assessed",
+          estimatedDays: "N/A",
+          difficultyLevel: 0
+        });
+      }
     },
     onError: () => {
       toast({

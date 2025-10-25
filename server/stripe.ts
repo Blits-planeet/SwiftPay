@@ -4,7 +4,7 @@ import { Request, Response } from 'express';
 
 const stripe = process.env.STRIPE_SECRET_KEY 
   ? new Stripe(process.env.STRIPE_SECRET_KEY, {
-      apiVersion: '2024-12-18.acacia',
+      apiVersion: '2025-09-30.clover',
     })
   : null;
 
@@ -16,7 +16,7 @@ export async function createStripeCheckoutSession(req: Request, res: Response) {
       });
     }
 
-    const { amount, currency = 'usd', description, customerEmail } = req.body;
+    const { amount, currency = 'usd', description, customerEmail, customerName } = req.body;
 
     if (!amount || isNaN(parseFloat(amount)) || parseFloat(amount) <= 0) {
       return res.status(400).json({
@@ -24,15 +24,25 @@ export async function createStripeCheckoutSession(req: Request, res: Response) {
       });
     }
 
-    // Create Stripe Checkout Session
+    // Create Stripe Checkout Session with automatic payment method detection
+    // This enables all payment methods activated in your Stripe Dashboard:
+    // - Credit/Debit Cards (Visa, Mastercard, Amex, etc.)
+    // - Cash App Pay
+    // - Cryptocurrency (USDC on supported networks)
+    // - and other payment methods you've enabled
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card'],
+      // Use automatic payment methods to enable all activated methods in Dashboard
+      // This includes cryptocurrency if enabled on your account
+      automatic_payment_methods: {
+        enabled: true,
+      },
       line_items: [
         {
           price_data: {
             currency: currency,
             product_data: {
               name: description || 'Project V8 Order',
+              description: 'Custom development services by DriftV8',
             },
             unit_amount: Math.round(parseFloat(amount) * 100), // Convert to cents
           },
@@ -40,9 +50,13 @@ export async function createStripeCheckoutSession(req: Request, res: Response) {
         },
       ],
       mode: 'payment',
-      success_url: `${process.env.BASE_URL || 'http://localhost:5000'}/orders?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${process.env.BASE_URL || 'http://localhost:5000'}/custom-order`,
+      success_url: `${process.env.BASE_URL || 'http://localhost:5000'}/orders?session_id={CHECKOUT_SESSION_ID}&payment_success=true`,
+      cancel_url: `${process.env.BASE_URL || 'http://localhost:5000'}/custom-order?payment_cancelled=true`,
       customer_email: customerEmail,
+      metadata: {
+        customerName: customerName || '',
+        description: description || '',
+      },
     });
 
     res.json({ sessionId: session.id, url: session.url });

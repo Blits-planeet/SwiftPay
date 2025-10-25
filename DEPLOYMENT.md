@@ -266,6 +266,81 @@ Your application is already set up for Replit deployment.
    - Configure DNS records (SPF, DKIM, DMARC)
    - Test email delivery thoroughly
 
+### Setting Up Stripe Webhooks
+
+Stripe webhooks automatically notify your server when payments are completed. This is required for automatic order creation.
+
+1. **Get Your Webhook Endpoint URL:**
+   - Production: `https://your-domain.com/stripe/webhook`
+   - Replit: `https://your-repl.replit.app/stripe/webhook`
+
+2. **Configure in Stripe Dashboard:**
+   - Go to [Stripe Dashboard → Webhooks](https://dashboard.stripe.com/webhooks)
+   - Click "Add endpoint"
+   - Enter your webhook URL
+   - Select event: `checkout.session.completed`
+   - Click "Add endpoint"
+
+3. **Get Your Webhook Secret:**
+   - After creating the endpoint, click "Reveal" next to "Signing secret"
+   - Copy the value (starts with `whsec_`)
+   - Add to your environment variables as `STRIPE_WEBHOOK_SECRET`
+
+4. **Test the Webhook:**
+   - In Stripe Dashboard, go to your webhook endpoint
+   - Click "Send test webhook"
+   - Select `checkout.session.completed` event
+   - Click "Send test webhook"
+   - Check your application logs to verify it was received
+
+**Note:** For local testing, you can use [Stripe CLI](https://stripe.com/docs/stripe-cli) to forward webhooks to localhost.
+
+### Cryptocurrency Payment Support
+
+To enable cryptocurrency payments (USDC) via Stripe:
+
+1. **Enable Cryptocurrency in Stripe Dashboard:**
+   - Go to [Stripe Dashboard → Settings → Payment methods](https://dashboard.stripe.com/settings/payment_methods)
+   - Look for "Cryptocurrency" in the list
+   - Enable USDC on supported networks (Ethereum, Polygon, etc.)
+
+2. **Account Requirements:**
+   - Your Stripe account must be approved for cryptocurrency payments
+   - Not all Stripe accounts have crypto enabled by default
+   - Contact Stripe support if you need to enable this feature
+
+3. **Supported Cryptocurrencies:**
+   - USDC (USD Coin) on Ethereum and Polygon networks
+   - Additional cryptocurrencies may be available depending on your account settings
+
+4. **Testing Cryptocurrency Payments:**
+   - Stripe test mode does not support cryptocurrency
+   - You can only test crypto payments in live mode with real transactions
+   - Consider using small test amounts when verifying functionality
+
+**Note:** The platform currently supports card and Cash App Pay out of the box. Cryptocurrency support requires additional Stripe account configuration and approval.
+
+### Webhook Event Persistence
+
+The webhook handler implements production-grade idempotency using PostgreSQL:
+
+**How It Works:**
+- Webhook event IDs are stored in the `webhook_events` database table
+- Events are marked as processed immediately after signature verification
+- Database primary key constraint prevents duplicate processing
+- Survives server restarts and works across scaled deployments
+
+**Safeguards:**
+- Verifies webhook signatures for security
+- Marks events as processed immediately to prevent race conditions
+- Fetches actual payment methods from PaymentIntent (not just allowed methods)
+- Falls back to in-memory tracking if database is unavailable
+
+**Database Requirement:**
+- Webhook idempotency requires the PostgreSQL database to be set up
+- Configure `DATABASE_URL` environment variable (see "Required Environment Variables" section)
+- Run `npm run db:push` to create the `webhook_events` table
+
 ---
 
 ## Production Checklist

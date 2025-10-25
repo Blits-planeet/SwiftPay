@@ -7,8 +7,11 @@ import {
   type InsertContactSubmission,
   type CartItem,
   type InsertCartItem,
+  webhookEvents,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
+import { getDb } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   // Orders
@@ -33,6 +36,10 @@ export interface IStorage {
   updateCartItemQuantity(id: string, quantity: number): Promise<CartItem | undefined>;
   removeCartItem(id: string): Promise<boolean>;
   clearCart(): Promise<void>;
+
+  // Webhook Event Tracking (for idempotency)
+  isEventProcessed(eventId: string): Promise<boolean>;
+  markEventProcessed(eventId: string): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
@@ -40,6 +47,7 @@ export class MemStorage implements IStorage {
   private customOrders: Map<string, CustomOrder>;
   private contactSubmissions: Map<string, ContactSubmission>;
   private cartItems: Map<string, CartItem>;
+  private processedEvents: Set<string>;
   private orderCounter: number;
 
   constructor() {
@@ -47,6 +55,7 @@ export class MemStorage implements IStorage {
     this.customOrders = new Map();
     this.contactSubmissions = new Map();
     this.cartItems = new Map();
+    this.processedEvents = new Set();
     this.orderCounter = 1000;
   }
   
@@ -172,6 +181,51 @@ export class MemStorage implements IStorage {
 
   async clearCart(): Promise<void> {
     this.cartItems.clear();
+  }
+
+  // Webhook Event Tracking
+  async isEventProcessed(eventId: string): Promise<boolean> {
+    const db = getDb();
+    if (!db) {
+      // Fallback to in-memory if database not available
+      return this.processedEvents.has(eventId);
+    }
+
+    try {
+      const result = await db
+        .select()
+        .from(webhookEvents)
+        .where(eq(webhookEvents.id, eventId))
+        .limit(1);
+      
+      return result.length > 0;
+    } catch (error) {
+      console.error('Database error checking webhook event, falling back to in-memory:', error);
+      return this.processedEvents.has(eventId);
+    }
+  }
+
+  async markEventProcessed(eventId: string): Promise<void> {
+    const db = getDb();
+    if (!db) {
+      // Fallback to in-memory if database not available
+      this.processedEvents.add(eventId);
+      return;
+    }
+
+    try {
+      await db.insert(webhookEvents).values({ id: eventId });
+      // Also store in memory as cache
+      this.processedEvents.add(eventId);
+    } catch (error) {
+      // Ignore duplicate key errors (event already processed)
+      if (error instanceof Error && error.message.includes('duplicate key')) {
+        console.log(`Event ${eventId} already marked as processed in database`);
+      } else {
+        console.error('Database error marking webhook event, falling back to in-memory:', error);
+        this.processedEvents.add(eventId);
+      }
+    }
   }
 }
 

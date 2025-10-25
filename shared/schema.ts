@@ -51,6 +51,12 @@ export const cartItems = pgTable("cart_items", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+// Webhook events table - tracks processed webhook events for idempotency
+export const webhookEvents = pgTable("webhook_events", {
+  id: text("id").primaryKey(), // Stripe event ID
+  processedAt: timestamp("processed_at").defaultNow().notNull(),
+});
+
 // Insert schemas
 export const insertOrderSchema = createInsertSchema(orders).omit({
   id: true,

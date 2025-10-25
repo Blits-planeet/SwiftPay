@@ -170,6 +170,12 @@ Respond ONLY with valid JSON in this exact format:
     await verifyStripeSession(req, res);
   });
 
+  // Stripe webhook for payment confirmations
+  app.post("/stripe/webhook", async (req, res) => {
+    const { handleStripeWebhook } = await import('./stripe-webhook');
+    await handleStripeWebhook(req, res, storage);
+  });
+
   // Manual payment methods (CashApp, Crypto)
   app.post("/api/payment/manual", async (req, res) => {
     try {
