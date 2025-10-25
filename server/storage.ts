@@ -7,6 +7,8 @@ import {
   type InsertContactSubmission,
   type CartItem,
   type InsertCartItem,
+  type Donation,
+  type InsertDonation,
   webhookEvents,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
@@ -37,6 +39,10 @@ export interface IStorage {
   removeCartItem(id: string): Promise<boolean>;
   clearCart(): Promise<void>;
 
+  // Donations
+  getDonations(): Promise<Donation[]>;
+  createDonation(donation: InsertDonation): Promise<Donation>;
+
   // Webhook Event Tracking (for idempotency)
   isEventProcessed(eventId: string): Promise<boolean>;
   markEventProcessed(eventId: string): Promise<void>;
@@ -47,6 +53,7 @@ export class MemStorage implements IStorage {
   private customOrders: Map<string, CustomOrder>;
   private contactSubmissions: Map<string, ContactSubmission>;
   private cartItems: Map<string, CartItem>;
+  private donations: Map<string, Donation>;
   private processedEvents: Set<string>;
   private orderCounter: number;
 
@@ -55,6 +62,7 @@ export class MemStorage implements IStorage {
     this.customOrders = new Map();
     this.contactSubmissions = new Map();
     this.cartItems = new Map();
+    this.donations = new Map();
     this.processedEvents = new Set();
     this.orderCounter = 1000;
   }
@@ -181,6 +189,25 @@ export class MemStorage implements IStorage {
 
   async clearCart(): Promise<void> {
     this.cartItems.clear();
+  }
+
+  // Donations
+  async getDonations(): Promise<Donation[]> {
+    return Array.from(this.donations.values()).sort(
+      (a, b) => parseFloat(b.amount) - parseFloat(a.amount)
+    );
+  }
+
+  async createDonation(insertDonation: InsertDonation): Promise<Donation> {
+    const id = randomUUID();
+    const donation: Donation = {
+      ...insertDonation,
+      message: insertDonation.message ?? null,
+      id,
+      createdAt: new Date(),
+    };
+    this.donations.set(id, donation);
+    return donation;
   }
 
   // Webhook Event Tracking

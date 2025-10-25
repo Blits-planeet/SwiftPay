@@ -57,6 +57,16 @@ export const webhookEvents = pgTable("webhook_events", {
   processedAt: timestamp("processed_at").defaultNow().notNull(),
 });
 
+// Donations table - stores supporter donations
+export const donations = pgTable("donations", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  donorName: text("donor_name").notNull(),
+  donorEmail: text("donor_email").notNull(),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  message: text("message"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 // Insert schemas
 export const insertOrderSchema = createInsertSchema(orders).omit({
   id: true,
@@ -82,6 +92,11 @@ export const insertCartItemSchema = createInsertSchema(cartItems).omit({
   quantity: true,
 });
 
+export const insertDonationSchema = createInsertSchema(donations).omit({
+  id: true,
+  createdAt: true,
+});
+
 // Types
 export type Order = typeof orders.$inferSelect;
 export type InsertOrder = z.infer<typeof insertOrderSchema>;
@@ -94,3 +109,6 @@ export type InsertContactSubmission = z.infer<typeof insertContactSubmissionSche
 
 export type CartItem = typeof cartItems.$inferSelect;
 export type InsertCartItem = z.infer<typeof insertCartItemSchema>;
+
+export type Donation = typeof donations.$inferSelect;
+export type InsertDonation = z.infer<typeof insertDonationSchema>;
