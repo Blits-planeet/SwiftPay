@@ -115,6 +115,7 @@ Respond ONLY with valid JSON in this exact format:
       console.error("Error estimating price:", error);
       
       // Use fallback pricing algorithm if AI fails
+      const { category, description } = req.body;
       const basePrice = 100;
       const lengthMultiplier = Math.min(description.length / 100, 5);
       const categoryMultiplier = category.includes("Mobile") || category.includes("Web") ? 1.5 : 1;
