@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Navigation } from "@/components/Navigation";
-import { ArrowRight, Shield, Zap, CreditCard, Sparkles, Code, Layers, Bot, Server, Globe, Wrench, Heart } from "lucide-react";
+import { ArrowRight, Shield, Zap, CreditCard, Sparkles, Code, Layers, Bot, Server, Globe, Wrench } from "lucide-react";
 import geometricPattern from "@assets/generated_images/Modern_geometric_background_pattern_e74837f7.png";
 import {
   Popover,
@@ -189,47 +189,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-
-      {/* Donation Section */}
-      <section className="py-16 px-4 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-card/30 to-background"></div>
-        
-        {/* Floating Widget Effects */}
-        <div className="absolute top-10 left-20 w-64 h-64 bg-primary/15 rounded-full blur-3xl animate-float pointer-events-none"></div>
-        <div className="absolute bottom-10 right-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-float-delayed pointer-events-none"></div>
-        
-        <div className="relative max-w-6xl mx-auto">
-          {/* Decorative Divider Section */}
-          <div className="relative py-8 max-w-2xl mx-auto mb-8">
-            <div className="absolute inset-0 flex items-center" aria-hidden="true">
-              <div className="w-full border-t-2 border-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
-            </div>
-            <div className="relative flex justify-center">
-              <div className="flex items-center gap-3 px-6 py-2 bg-background rounded-full border-2 border-primary/30 shadow-lg shadow-primary/10">
-                <div className="h-2 w-2 rounded-full bg-primary animate-pulse"></div>
-                <div className="h-1 w-24 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full animate-shimmer"></div>
-                <div className="h-2 w-2 rounded-full bg-primary animate-pulse" style={{ animationDelay: '0.5s' }}></div>
-              </div>
-            </div>
-          </div>
-
-          <div className="text-center">
-            <Link href="/donate">
-              <button
-                className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-primary/15 via-primary/10 to-primary/15 border-2 border-primary/30 shadow-xl shadow-primary/20 hover-elevate animate-float-badge backdrop-blur-md transition-all cursor-pointer"
-                data-testid="button-donate"
-              >
-                <Heart className="h-6 w-6 text-primary animate-pulse" />
-                <span className="text-lg font-display font-bold tracking-wide bg-gradient-to-r from-primary via-primary/90 to-primary bg-clip-text text-transparent" style={{fontFamily: "'Outfit', sans-serif"}}>Donate</span>
-                <Heart className="h-6 w-6 text-primary animate-pulse" />
-              </button>
-            </Link>
-            <p className="text-sm text-muted-foreground mt-4 max-w-xl mx-auto">
-              Support the development of Project V8 and help us continue creating amazing tools
-            </p>
-          </div>
-        </div>
-      </section>
 
       {/* Features Section */}
       <section className="py-24 px-4 relative overflow-hidden">
