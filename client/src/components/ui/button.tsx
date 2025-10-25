@@ -26,10 +26,10 @@ const buttonVariants = cva(
       // inside buttons. With a min-height they will look appropriate with small amounts of content,
       // but will expand to fit large amounts of content.
       size: {
-        default: "min-h-8 px-3 py-1.5",
-        sm: "min-h-7 rounded-full px-2.5 text-xs",
-        lg: "min-h-9 rounded-full px-6",
-        icon: "h-8 w-8",
+        default: "h-9 px-3 py-2 text-sm",
+        sm: "h-8 rounded-md px-2.5 text-xs",
+        lg: "h-10 rounded-md px-6 text-sm",
+        icon: "h-9 w-9",
       },
     },
     defaultVariants: {
