@@ -465,26 +465,4 @@
   .animation-delay-400 {
     animation-delay: 0.4s;
   }
-
-  @keyframes draw-arrow {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  @keyframes fade-in-arrow {
-    to {
-      opacity: 1;
-    }
-  }
-
-  .arrow-draw .arrow-path {
-    animation: draw-arrow 1.5s ease-out forwards;
-    animation-delay: 0.5s;
-  }
-
-  .arrow-draw .arrow-head {
-    animation: fade-in-arrow 0.3s ease-out forwards;
-    animation-delay: 2s;
-  }
 }
