@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Navigation } from "@/components/Navigation";
 import { ArrowRight, Shield, Zap, CreditCard, Sparkles, Code, Layers } from "lucide-react";
-import heroBanner from "@assets/generated_images/Project_V8_hero_banner_b36afcb5.png";
 import geometricPattern from "@assets/generated_images/Modern_geometric_background_pattern_e74837f7.png";
 
 export default function Home() {
@@ -69,22 +68,8 @@ export default function Home() {
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-float"></div>
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/15 rounded-full blur-3xl animate-float-delayed"></div>
         
-        <div className="relative max-w-7xl mx-auto w-full">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left: Banner Image */}
-            <div className="order-2 lg:order-1">
-              <div className="relative group">
-                <div className="absolute -inset-4 bg-gradient-to-r from-primary/20 to-primary/5 rounded-2xl blur-2xl group-hover:blur-3xl transition-all duration-500"></div>
-                <img
-                  src={heroBanner}
-                  alt="Project V8 Banner"
-                  className="relative rounded-2xl shadow-2xl border border-primary/20 w-full transform group-hover:scale-[1.02] transition-transform duration-500"
-                />
-              </div>
-            </div>
-            
-            {/* Right: Text Content */}
-            <div className="order-1 lg:order-2 text-center lg:text-left">
+        <div className="relative max-w-4xl mx-auto w-full">
+          <div className="text-center">
               <div className="mb-6">
                 <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-6">
                   <Sparkles className="h-4 w-4 text-primary" />
@@ -96,19 +81,19 @@ export default function Home() {
                   <span className="inline-block text-primary drop-shadow-lg animate-pulse-subtle">V8</span>
                 </h1>
                 
-                <div className="h-1 w-32 bg-gradient-to-r from-primary via-primary/50 to-transparent rounded-full mb-6 mx-auto lg:mx-0"></div>
+                <div className="h-1 w-32 bg-gradient-to-r from-primary via-primary/50 to-transparent rounded-full mb-6 mx-auto"></div>
                 
                 <p className="text-xl sm:text-2xl font-display font-medium mb-4 text-muted-foreground">
                   Made By <span className="text-foreground">Drift</span>
                   <span className="text-primary font-bold">V8</span>
                 </p>
                 
-                <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto lg:mx-0">
+                <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
                   Transform your ideas into reality with our expert development services. From Discord bots to full-stack web applications.
                 </p>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <Link href="/custom-order">
                   <Button
                     size="lg"
@@ -135,7 +120,7 @@ export default function Home() {
               </div>
               
               {/* Trust Indicators */}
-              <div className="flex flex-wrap justify-center lg:justify-start gap-6 text-sm">
+              <div className="flex flex-wrap justify-center gap-6 text-sm">
                 <div className="flex items-center gap-2 text-muted-foreground">
                   <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
                   <span>Fast Delivery</span>
