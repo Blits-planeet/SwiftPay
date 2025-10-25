@@ -56,7 +56,7 @@ export default function Home() {
       <Navigation />
 
       {/* Hero Section with Banner Image */}
-      <section className="relative pt-24 pb-32 px-4 overflow-hidden min-h-[90vh] flex items-center">
+      <section className="relative pt-24 pb-8 px-4 overflow-hidden min-h-[90vh] flex items-center">
         {/* Background Pattern */}
         <div
           className="absolute inset-0 opacity-5"
