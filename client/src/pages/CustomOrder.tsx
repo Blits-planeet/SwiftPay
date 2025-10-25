@@ -50,6 +50,7 @@ const categories = [
 ];
 
 const paymentMethods = [
+  { id: "stripe", name: "Credit Card (Stripe)", available: true },
   { id: "paypal", name: "PayPal", available: true },
   { id: "cashapp", name: "Cash App", available: false },
   { id: "crypto", name: "Cryptocurrency", available: false },

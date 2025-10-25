@@ -1,5 +1,7 @@
-// Email notification service
-// In production, this would integrate with a real email service like SendGrid, Mailgun, etc.
+
+import { Resend } from 'resend';
+
+const resend = new Resend(process.env.RESEND_API_KEY);
 
 export interface EmailOptions {
   to: string;
@@ -9,21 +11,32 @@ export interface EmailOptions {
 }
 
 export async function sendEmail(options: EmailOptions): Promise<void> {
-  // Simulated email sending
-  console.log("=".repeat(60));
-  console.log("📧 EMAIL NOTIFICATION");
-  console.log("=".repeat(60));
-  console.log(`To: ${options.to}`);
-  console.log(`Subject: ${options.subject}`);
-  console.log("-".repeat(60));
-  console.log(options.text);
-  console.log("=".repeat(60));
-  
-  // In production, you would use a real email service:
-  // await mailgunClient.send(options);
-  // or await sendgridClient.send(options);
-  
-  return Promise.resolve();
+  // If no API key is configured, fall back to console logging
+  if (!process.env.RESEND_API_KEY) {
+    console.log("=".repeat(60));
+    console.log("📧 EMAIL NOTIFICATION (No API Key - Console Only)");
+    console.log("=".repeat(60));
+    console.log(`To: ${options.to}`);
+    console.log(`Subject: ${options.subject}`);
+    console.log("-".repeat(60));
+    console.log(options.text);
+    console.log("=".repeat(60));
+    return Promise.resolve();
+  }
+
+  try {
+    await resend.emails.send({
+      from: 'Project V8 <onboarding@resend.dev>', // Use your verified domain once set up
+      to: options.to,
+      subject: options.subject,
+      text: options.text,
+      html: options.html || options.text.replace(/\n/g, '<br>'),
+    });
+    console.log(`✅ Email sent to ${options.to}: ${options.subject}`);
+  } catch (error) {
+    console.error('❌ Failed to send email:', error);
+    throw error;
+  }
 }
 
 export async function sendContactNotification(
@@ -33,7 +46,7 @@ export async function sendContactNotification(
   message: string
 ): Promise<void> {
   await sendEmail({
-    to: "contact.driftV8.xyz",
+    to: "contact@driftV8.xyz", // Update with your real email
     subject: `New Contact Form: ${subject}`,
     text: `
 New contact form submission from Project V8:
@@ -49,6 +62,26 @@ ${message}
 This is an automated notification from Project V8 Payment Platform.
     `.trim(),
   });
+
+  // Send confirmation to customer
+  await sendEmail({
+    to: email,
+    subject: "We received your message - Project V8",
+    text: `
+Hello ${name},
+
+Thank you for contacting us! We've received your message and will get back to you shortly.
+
+Your message:
+${message}
+
+Best regards,
+DriftV8 Team
+
+---
+Project V8 Payment Platform
+    `.trim(),
+  });
 }
 
 export async function sendCustomOrderNotification(
@@ -58,9 +91,9 @@ export async function sendCustomOrderNotification(
   description: string,
   estimatedPrice: string
 ): Promise<void> {
-  // Send to custom@driftV8.xyz
+  // Send to your business email
   await sendEmail({
-    to: "custom@driftV8.xyz",
+    to: "custom@driftV8.xyz", // Update with your real email
     subject: `New Custom Order: ${category}`,
     text: `
 New custom order request:

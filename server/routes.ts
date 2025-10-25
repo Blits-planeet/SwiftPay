@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { insertOrderSchema, insertCustomOrderSchema, insertContactSubmissionSchema, insertCartItemSchema } from "@shared/schema";
 import { sendContactNotification, sendCustomOrderNotification } from "./email";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
+import { createStripeCheckoutSession, verifyStripeSession, getStripePublishableKey } from "./stripe";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // PayPal routes (from blueprint integration)
@@ -17,6 +18,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   app.post("/paypal/order/:orderID/capture", async (req, res) => {
     await capturePaypalOrder(req, res);
+  });
+
+  // Stripe routes
+  app.get("/stripe/config", async (req, res) => {
+    await getStripePublishableKey(req, res);
+  });
+
+  app.post("/stripe/create-checkout-session", async (req, res) => {
+    await createStripeCheckoutSession(req, res);
+  });
+
+  app.get("/stripe/session/:sessionId", async (req, res) => {
+    await verifyStripeSession(req, res);
   });
 
   // Orders API
