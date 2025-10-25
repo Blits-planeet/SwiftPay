@@ -191,7 +191,7 @@ export default function Home() {
         </section>
 
       {/* Features Section */}
-      <section className="py-12 px-4 relative overflow-hidden">
+      <section className="pt-8 pb-12 px-4 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-card/30 to-background"></div>
         
         {/* Floating Widget Effects */}
@@ -201,7 +201,7 @@ export default function Home() {
         
         <div className="relative max-w-7xl mx-auto">
           {/* Decorative Divider Section */}
-          <div className="relative py-8 max-w-2xl mx-auto mb-8">
+          <div className="relative py-4 max-w-2xl mx-auto mb-8">
             <div className="absolute inset-0 flex items-center" aria-hidden="true">
               <div className="w-full border-t-2 border-gradient-to-r from-transparent via-primary/30 to-transparent"></div>
             </div>
