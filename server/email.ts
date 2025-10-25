@@ -3,7 +3,7 @@ import { Resend } from 'resend';
 import { config } from './config';
 
 // Initialize Resend with API key from config
-const resend = new Resend(config.resend.apiKey);
+const resend = new Resend(config.resendApiKey);
 
 export interface EmailOptions {
   to: string;
