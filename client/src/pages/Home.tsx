@@ -155,18 +155,18 @@ export default function Home() {
             {features.map((feature, index) => (
               <Card
                 key={index}
-                className="group relative p-8 hover-elevate transition-all overflow-hidden border-2 border-transparent hover:border-primary/20 rounded-xl"
+                className="group relative p-8 hover-elevate transition-all duration-300 overflow-hidden border-2 border-transparent hover:border-primary/30 rounded-2xl hover:shadow-lg hover:shadow-primary/20 cursor-pointer"
                 data-testid={`card-feature-${index}`}
               >
-                <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
+                <div className={`absolute inset-0 bg-gradient-to-br ${index === 1 ? 'from-primary/5 to-primary/10' : feature.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
                 <div className="relative">
-                  <div className="inline-flex p-3 rounded-xl bg-primary/10 mb-4 group-hover:bg-primary/20 transition-colors">
+                  <div className="inline-flex p-3 rounded-2xl bg-primary/10 mb-4 group-hover:bg-primary/20 transition-all group-hover:scale-110 duration-300">
                     <feature.icon className="h-8 w-8 text-primary" />
                   </div>
-                  <h3 className="text-xl font-display font-semibold mb-2">
+                  <h3 className="text-xl font-display font-semibold mb-2 group-hover:text-primary transition-colors">
                     {feature.title}
                   </h3>
-                  <p className="text-muted-foreground">{feature.description}</p>
+                  <p className="text-muted-foreground group-hover:text-foreground/80 transition-colors">{feature.description}</p>
                 </div>
               </Card>
             ))}
