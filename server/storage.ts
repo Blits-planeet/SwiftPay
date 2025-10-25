@@ -5,6 +5,8 @@ import {
   type InsertCustomOrder,
   type ContactSubmission,
   type InsertContactSubmission,
+  type CartItem,
+  type InsertCartItem,
 } from "@shared/schema";
 import { randomUUID } from "crypto";
 
@@ -22,17 +24,27 @@ export interface IStorage {
   // Contact Submissions
   getContactSubmissions(): Promise<ContactSubmission[]>;
   createContactSubmission(submission: InsertContactSubmission): Promise<ContactSubmission>;
+
+  // Cart Items
+  getCartItems(): Promise<CartItem[]>;
+  getCartItem(id: string): Promise<CartItem | undefined>;
+  addCartItem(item: InsertCartItem): Promise<CartItem>;
+  updateCartItemQuantity(id: string, quantity: number): Promise<CartItem | undefined>;
+  removeCartItem(id: string): Promise<boolean>;
+  clearCart(): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
   private orders: Map<string, Order>;
   private customOrders: Map<string, CustomOrder>;
   private contactSubmissions: Map<string, ContactSubmission>;
+  private cartItems: Map<string, CartItem>;
 
   constructor() {
     this.orders = new Map();
     this.customOrders = new Map();
     this.contactSubmissions = new Map();
+    this.cartItems = new Map();
   }
 
   // Orders
@@ -72,6 +84,8 @@ export class MemStorage implements IStorage {
     const id = randomUUID();
     const customOrder: CustomOrder = {
       ...insertCustomOrder,
+      paymentMethod: insertCustomOrder.paymentMethod ?? null,
+      imageUrls: insertCustomOrder.imageUrls ?? null,
       id,
       status: "pending",
       createdAt: new Date(),
@@ -98,6 +112,46 @@ export class MemStorage implements IStorage {
     };
     this.contactSubmissions.set(id, submission);
     return submission;
+  }
+
+  // Cart Items
+  async getCartItems(): Promise<CartItem[]> {
+    return Array.from(this.cartItems.values()).sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+    );
+  }
+
+  async getCartItem(id: string): Promise<CartItem | undefined> {
+    return this.cartItems.get(id);
+  }
+
+  async addCartItem(insertItem: InsertCartItem): Promise<CartItem> {
+    const id = randomUUID();
+    const item: CartItem = {
+      ...insertItem,
+      id,
+      quantity: "1",
+      createdAt: new Date(),
+    };
+    this.cartItems.set(id, item);
+    return item;
+  }
+
+  async updateCartItemQuantity(id: string, quantity: number): Promise<CartItem | undefined> {
+    const item = this.cartItems.get(id);
+    if (!item) return undefined;
+    
+    const updatedItem = { ...item, quantity: quantity.toString() };
+    this.cartItems.set(id, updatedItem);
+    return updatedItem;
+  }
+
+  async removeCartItem(id: string): Promise<boolean> {
+    return this.cartItems.delete(id);
+  }
+
+  async clearCart(): Promise<void> {
+    this.cartItems.clear();
   }
 }
 

@@ -38,6 +38,17 @@ export const contactSubmissions = pgTable("contact_submissions", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+// Cart items table - items in shopping cart before checkout
+export const cartItems = pgTable("cart_items", {
+  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
+  category: text("category").notNull(),
+  description: text("description").notNull(),
+  estimatedPrice: decimal("estimated_price", { precision: 10, scale: 2 }).notNull(),
+  imageUrls: text("image_urls").array(),
+  quantity: decimal("quantity", { precision: 10, scale: 0 }).notNull().default("1"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 // Insert schemas
 export const insertOrderSchema = createInsertSchema(orders).omit({
   id: true,
@@ -55,6 +66,12 @@ export const insertContactSubmissionSchema = createInsertSchema(contactSubmissio
   createdAt: true,
 });
 
+export const insertCartItemSchema = createInsertSchema(cartItems).omit({
+  id: true,
+  createdAt: true,
+  quantity: true,
+});
+
 // Types
 export type Order = typeof orders.$inferSelect;
 export type InsertOrder = z.infer<typeof insertOrderSchema>;
@@ -64,3 +81,6 @@ export type InsertCustomOrder = z.infer<typeof insertCustomOrderSchema>;
 
 export type ContactSubmission = typeof contactSubmissions.$inferSelect;
 export type InsertContactSubmission = z.infer<typeof insertContactSubmissionSchema>;
+
+export type CartItem = typeof cartItems.$inferSelect;
+export type InsertCartItem = z.infer<typeof insertCartItemSchema>;

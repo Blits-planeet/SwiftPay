@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertOrderSchema, insertCustomOrderSchema, insertContactSubmissionSchema } from "@shared/schema";
+import { insertOrderSchema, insertCustomOrderSchema, insertContactSubmissionSchema, insertCartItemSchema } from "@shared/schema";
 import { sendContactNotification, sendCustomOrderNotification } from "./email";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./paypal";
 
@@ -127,6 +127,68 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error creating contact submission:", error);
       res.status(400).json({ error: "Invalid contact data" });
+    }
+  });
+
+  // Cart API
+  app.get("/api/cart", async (req, res) => {
+    try {
+      const items = await storage.getCartItems();
+      res.json(items);
+    } catch (error) {
+      console.error("Error fetching cart items:", error);
+      res.status(500).json({ error: "Failed to fetch cart items" });
+    }
+  });
+
+  app.post("/api/cart", async (req, res) => {
+    try {
+      const validatedData = insertCartItemSchema.parse(req.body);
+      const item = await storage.addCartItem(validatedData);
+      res.status(201).json(item);
+    } catch (error) {
+      console.error("Error adding cart item:", error);
+      res.status(400).json({ error: "Invalid cart item data" });
+    }
+  });
+
+  app.patch("/api/cart/:id", async (req, res) => {
+    try {
+      const { quantity } = req.body;
+      if (typeof quantity !== "number" || quantity < 1) {
+        return res.status(400).json({ error: "Invalid quantity" });
+      }
+      const item = await storage.updateCartItemQuantity(req.params.id, quantity);
+      if (!item) {
+        return res.status(404).json({ error: "Cart item not found" });
+      }
+      res.json(item);
+    } catch (error) {
+      console.error("Error updating cart item:", error);
+      res.status(500).json({ error: "Failed to update cart item" });
+    }
+  });
+
+  app.delete("/api/cart/:id", async (req, res) => {
+    try {
+      const deleted = await storage.removeCartItem(req.params.id);
+      if (!deleted) {
+        return res.status(404).json({ error: "Cart item not found" });
+      }
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error removing cart item:", error);
+      res.status(500).json({ error: "Failed to remove cart item" });
+    }
+  });
+
+  app.delete("/api/cart", async (req, res) => {
+    try {
+      await storage.clearCart();
+      res.status(204).send();
+    } catch (error) {
+      console.error("Error clearing cart:", error);
+      res.status(500).json({ error: "Failed to clear cart" });
     }
   });
 
