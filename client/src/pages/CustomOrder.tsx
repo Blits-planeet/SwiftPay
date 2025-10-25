@@ -1,0 +1,458 @@
+import { Navigation } from "@/components/Navigation";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { insertCustomOrderSchema } from "@shared/schema";
+import { z } from "zod";
+import { useMutation } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { useToast } from "@/hooks/use-toast";
+import { useState, useEffect } from "react";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+  FormDescription,
+} from "@/components/ui/form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Upload, X, DollarSign, Info } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+
+const customOrderFormSchema = insertCustomOrderSchema.extend({
+  customerEmail: z.string().email("Please enter a valid email address"),
+  imageUrls: z.array(z.string()).optional(),
+});
+
+type CustomOrderFormData = z.infer<typeof customOrderFormSchema>;
+
+const categories = [
+  "Discord Bots",
+  "Discord Servers",
+  "Web Development",
+  "Mobile Apps",
+  "Design Services",
+  "Database Setup",
+  "API Integration",
+  "Custom Solution",
+];
+
+const paymentMethods = [
+  { id: "paypal", name: "PayPal", available: true },
+  { id: "cashapp", name: "Cash App", available: false },
+  { id: "crypto", name: "Cryptocurrency", available: false },
+];
+
+// Price estimation logic based on category and description complexity
+function estimatePrice(category: string, description: string): number {
+  const baseRates: Record<string, number> = {
+    "Discord Bots": 150,
+    "Discord Servers": 75,
+    "Web Development": 300,
+    "Mobile Apps": 500,
+    "Design Services": 100,
+    "Database Setup": 200,
+    "API Integration": 250,
+    "Custom Solution": 200,
+  };
+
+  let basePrice = baseRates[category] || 200;
+  
+  // Adjust based on description length/complexity
+  const wordCount = description.trim().split(/\s+/).length;
+  if (wordCount > 100) basePrice *= 1.5;
+  else if (wordCount > 50) basePrice *= 1.25;
+  
+  // Add some variance
+  const complexityKeywords = [
+    "advanced",
+    "complex",
+    "integration",
+    "custom",
+    "multiple",
+    "database",
+    "authentication",
+    "real-time",
+  ];
+  const hasComplexity = complexityKeywords.some((keyword) =>
+    description.toLowerCase().includes(keyword)
+  );
+  
+  if (hasComplexity) basePrice *= 1.3;
+  
+  return Math.round(basePrice);
+}
+
+export default function CustomOrder() {
+  const { toast } = useToast();
+  const [estimatedPrice, setEstimatedPrice] = useState(200);
+  const [imageFiles, setImageFiles] = useState<File[]>([]);
+  
+  const form = useForm<CustomOrderFormData>({
+    resolver: zodResolver(customOrderFormSchema),
+    defaultValues: {
+      customerName: "",
+      customerEmail: "",
+      category: "",
+      description: "",
+      estimatedPrice: "200",
+      paymentMethod: "",
+      imageUrls: [],
+    },
+  });
+
+  const category = form.watch("category");
+  const description = form.watch("description");
+
+  useEffect(() => {
+    if (category && description) {
+      const price = estimatePrice(category, description);
+      setEstimatedPrice(price);
+      form.setValue("estimatedPrice", price.toString());
+    }
+  }, [category, description, form]);
+
+  const submitMutation = useMutation({
+    mutationFn: async (data: CustomOrderFormData) => {
+      // In a real app, we'd upload images to cloud storage first
+      // For now, we'll just pass the form data
+      return apiRequest("POST", "/api/custom-orders", data);
+    },
+    onSuccess: () => {
+      toast({
+        title: "Custom Order Submitted!",
+        description: "You'll receive a confirmation email at custom@driftV8.xyz",
+      });
+      form.reset();
+      setImageFiles([]);
+      setEstimatedPrice(200);
+    },
+    onError: () => {
+      toast({
+        variant: "destructive",
+        title: "Error",
+        description: "Failed to submit order. Please try again.",
+      });
+    },
+  });
+
+  const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    setImageFiles((prev) => [...prev, ...files].slice(0, 5));
+  };
+
+  const removeImage = (index: number) => {
+    setImageFiles((prev) => prev.filter((_, i) => i !== index));
+  };
+
+  const onSubmit = (data: CustomOrderFormData) => {
+    submitMutation.mutate(data);
+  };
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Navigation />
+      
+      <div className="pt-24 pb-16 px-4">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-12">
+            <h1 className="text-4xl sm:text-5xl font-display font-bold mb-4">
+              Custom <span className="text-primary">Order</span>
+            </h1>
+            <p className="text-lg text-muted-foreground">
+              Tell us what you need, and we'll make it happen
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            {/* Order Form */}
+            <Card className="lg:col-span-2 p-8">
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                  {/* Customer Information */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-display font-semibold">Your Information</h3>
+                    
+                    <FormField
+                      control={form.control}
+                      name="customerName"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Name</FormLabel>
+                          <FormControl>
+                            <Input
+                              placeholder="Your name"
+                              {...field}
+                              data-testid="input-customer-name"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="customerEmail"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Email</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="email"
+                              placeholder="your.email@example.com"
+                              {...field}
+                              data-testid="input-customer-email"
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  {/* Project Details */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-display font-semibold">Project Details</h3>
+                    
+                    <FormField
+                      control={form.control}
+                      name="category"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Category</FormLabel>
+                          <Select
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                          >
+                            <FormControl>
+                              <SelectTrigger data-testid="select-category">
+                                <SelectValue placeholder="Select a category" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {categories.map((cat) => (
+                                <SelectItem
+                                  key={cat}
+                                  value={cat}
+                                  data-testid={`option-${cat.toLowerCase().replace(/\s+/g, "-")}`}
+                                >
+                                  {cat}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="description"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Description</FormLabel>
+                          <FormControl>
+                            <Textarea
+                              placeholder="Describe your project requirements, features, and any specific details..."
+                              className="min-h-40 resize-none"
+                              {...field}
+                              data-testid="input-description"
+                            />
+                          </FormControl>
+                          <FormDescription>
+                            Be as detailed as possible to get an accurate price estimate
+                          </FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    {/* Image Upload */}
+                    <div>
+                      <FormLabel>Reference Images (Optional)</FormLabel>
+                      <div className="mt-2">
+                        <label
+                          htmlFor="image-upload"
+                          className="flex items-center justify-center w-full h-32 border-2 border-dashed rounded-lg cursor-pointer hover-elevate transition-all"
+                          data-testid="label-image-upload"
+                        >
+                          <div className="text-center">
+                            <Upload className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
+                            <p className="text-sm text-muted-foreground">
+                              Click to upload images (max 5)
+                            </p>
+                          </div>
+                          <input
+                            id="image-upload"
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            className="hidden"
+                            onChange={handleImageUpload}
+                            data-testid="input-image-upload"
+                          />
+                        </label>
+                      </div>
+                      
+                      {imageFiles.length > 0 && (
+                        <div className="mt-4 flex flex-wrap gap-2">
+                          {imageFiles.map((file, index) => (
+                            <Badge
+                              key={index}
+                              variant="secondary"
+                              className="pl-3 pr-1 py-2 gap-2"
+                              data-testid={`badge-image-${index}`}
+                            >
+                              <span className="text-xs truncate max-w-32">
+                                {file.name}
+                              </span>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                className="h-4 w-4 p-0 hover:bg-transparent"
+                                onClick={() => removeImage(index)}
+                                data-testid={`button-remove-image-${index}`}
+                              >
+                                <X className="h-3 w-3" />
+                              </Button>
+                            </Badge>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Payment Method */}
+                  <div className="space-y-4">
+                    <h3 className="text-lg font-display font-semibold">Payment Method</h3>
+                    
+                    <FormField
+                      control={form.control}
+                      name="paymentMethod"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormControl>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                              {paymentMethods.map((method) => (
+                                <button
+                                  key={method.id}
+                                  type="button"
+                                  onClick={() =>
+                                    method.available && field.onChange(method.id)
+                                  }
+                                  disabled={!method.available}
+                                  className={`p-4 rounded-lg border-2 transition-all text-center ${
+                                    field.value === method.id
+                                      ? "border-primary bg-primary/5"
+                                      : "border-border hover-elevate"
+                                  } ${!method.available ? "opacity-50 cursor-not-allowed" : ""}`}
+                                  data-testid={`button-payment-${method.id}`}
+                                >
+                                  <div className="font-display font-semibold">
+                                    {method.name}
+                                  </div>
+                                  {!method.available && (
+                                    <Badge variant="secondary" className="mt-2">
+                                      Coming Soon
+                                    </Badge>
+                                  )}
+                                </button>
+                              ))}
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+
+                  <Button
+                    type="submit"
+                    size="lg"
+                    className="w-full"
+                    disabled={submitMutation.isPending}
+                    data-testid="button-submit-order"
+                  >
+                    {submitMutation.isPending ? "Submitting..." : "Submit Order"}
+                  </Button>
+                </form>
+              </Form>
+            </Card>
+
+            {/* Price Estimate Sidebar */}
+            <div>
+              <Card className="p-6 sticky top-24">
+                <div className="flex items-center gap-2 mb-4">
+                  <DollarSign className="h-5 w-5 text-primary" />
+                  <h3 className="text-lg font-display font-semibold">
+                    Price Estimate
+                  </h3>
+                  <Tooltip>
+                    <TooltipTrigger>
+                      <Info className="h-4 w-4 text-muted-foreground" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p className="max-w-xs text-sm">
+                        Estimated based on project complexity and category. Final price may vary.
+                      </p>
+                    </TooltipContent>
+                  </Tooltip>
+                </div>
+
+                <div className="mb-6">
+                  <div className="text-4xl font-display font-bold text-primary mb-2">
+                    ${estimatedPrice}
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    Excluding VAT/BTW
+                  </p>
+                </div>
+
+                <div className="space-y-3 text-sm">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Category:</span>
+                    <span className="font-medium">
+                      {category || "Not selected"}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">Complexity:</span>
+                    <span className="font-medium">
+                      {description.length > 200
+                        ? "High"
+                        : description.length > 100
+                        ? "Medium"
+                        : "Standard"}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-6 pt-6 border-t">
+                  <p className="text-xs text-muted-foreground">
+                    This is an estimated price based on the information provided. 
+                    You'll receive a detailed quote via email at custom@driftV8.xyz
+                  </p>
+                </div>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
