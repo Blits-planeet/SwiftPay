@@ -133,29 +133,31 @@ export default function Home() {
                     </PopoverContent>
                   </Popover>
                   
-                  {/* Hand-drawn arrow pointing to DriftV8 */}
-                  <div className="absolute -top-16 -right-12 hidden lg:block pointer-events-none animate-bounce">
-                    <svg width="120" height="80" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  {/* Hand-drawn arrow pointing to DriftV8 - positioned on right */}
+                  <div className="absolute -top-12 left-full ml-4 hidden lg:block pointer-events-none">
+                    <svg width="100" height="60" viewBox="0 0 100 60" fill="none" xmlns="http://www.w3.org/2000/svg" className="arrow-draw">
                       {/* Hand-drawn curved arrow */}
                       <path 
-                        d="M10 15 Q 40 5, 70 20 T 95 45" 
+                        d="M5 10 Q 25 5, 45 15 T 75 35" 
                         stroke="currentColor" 
                         strokeWidth="2.5" 
                         fill="none" 
-                        className="text-primary"
+                        className="text-primary arrow-path"
                         strokeLinecap="round"
-                        strokeDasharray="3 3"
+                        strokeDasharray="150"
+                        strokeDashoffset="150"
                       />
                       {/* Arrow head */}
                       <path 
-                        d="M 95 45 L 88 38 M 95 45 L 88 52" 
+                        d="M 75 35 L 68 28 M 75 35 L 68 42" 
                         stroke="currentColor" 
                         strokeWidth="2.5" 
-                        className="text-primary"
+                        className="text-primary arrow-head"
                         strokeLinecap="round"
+                        opacity="0"
                       />
                     </svg>
-                    <div className="absolute top-0 left-0 -translate-y-2 text-xs font-display font-semibold text-primary whitespace-nowrap animate-pulse">
+                    <div className="absolute -top-8 left-0 text-xs font-display font-semibold text-primary whitespace-nowrap animate-pulse">
                       Click For Socials
                     </div>
                   </div>
