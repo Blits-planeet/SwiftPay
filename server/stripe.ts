@@ -31,7 +31,7 @@ export async function createStripeCheckoutSession(req: Request, res: Response) {
     // - Cryptocurrency (USDC on supported networks)
     // - and other payment methods you've enabled
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card', 'link', 'crypto'],
+      payment_method_types: ['card', 'link'],
       line_items: [
         {
           price_data: {
