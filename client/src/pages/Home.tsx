@@ -77,9 +77,9 @@ export default function Home() {
         <div className="relative max-w-4xl mx-auto w-full">
           <div className="text-center">
               <div className="mb-10">
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black mb-6 tracking-wide animate-fade-in-up leading-relaxed">
-                  <span className="inline-block text-foreground drop-shadow-md hover:scale-105 transition-transform bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground to-foreground/80" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.08em'}}>Project</span>{" "}
-                  <span className="inline-block text-primary drop-shadow-2xl animate-glow bg-gradient-to-br from-primary via-primary to-primary/70 bg-clip-text" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.08em', textShadow: '0 0 40px rgba(220, 38, 38, 0.4)'}}>V8</span>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black mb-6 tracking-wide animate-fade-in-up leading-relaxed pb-2">
+                  <span className="inline-block text-foreground drop-shadow-md hover:scale-105 transition-transform" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.08em'}}>Project</span>{" "}
+                  <span className="inline-block text-primary drop-shadow-2xl animate-glow" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.08em', textShadow: '0 0 40px rgba(220, 38, 38, 0.4)'}}>V8</span>
                 </h1>
 
                 <div className="h-1.5 w-48 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full mb-8 mx-auto animate-shimmer"></div>
