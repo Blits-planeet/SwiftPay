@@ -47,18 +47,20 @@ export async function registerRoutes(app: Express): Promise<Server> {
 Category: ${category}
 Description: ${description}
 
-Based on the complexity, required skills, time investment, and market rates, provide:
-1. A fair price estimate (can be $0 for very simple requests)
-2. Difficulty level (Easy, Moderate, Medium, Hard, Very Hard)
-3. Estimated completion time
-4. Difficulty score (1-5)
+Based on the project complexity, required skills, time investment, and current market rates, provide an honest assessment. Consider:
+- Simple tasks may be free or very low cost ($0-$50)
+- Standard features typically range $50-$200
+- Complex integrations and custom solutions $200-$500
+- Maximum budget cap is $500
+
+Your estimate should reflect the actual work required. Don't inflate prices - be fair and realistic.
 
 Respond ONLY with valid JSON in this exact format:
 {
-  "price": <number>,
-  "difficulty": "<string>",
-  "estimatedDays": "<string>",
-  "difficultyLevel": <number>
+  "price": <number between 0-500>,
+  "difficulty": "<Easy|Moderate|Medium|Hard|Very Hard>",
+  "estimatedDays": "<time estimate>",
+  "difficultyLevel": <1-5>
 }`;
 
       const aiResponse = await fetch("https://api.groq.com/openai/v1/chat/completions", {
@@ -85,8 +87,8 @@ Respond ONLY with valid JSON in this exact format:
       const content = aiData.choices[0].message.content.trim();
       const estimate = JSON.parse(content);
 
-      // Round to nearest dollar, no minimum
-      estimate.price = Math.max(0, Math.round(estimate.price));
+      // Round to nearest dollar, cap at $500 maximum
+      estimate.price = Math.min(500, Math.max(0, Math.round(estimate.price)));
 
       res.json(estimate);
     } catch (error) {
