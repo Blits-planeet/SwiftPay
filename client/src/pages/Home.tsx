@@ -93,25 +93,23 @@ export default function Home() {
                 </p>
               </div>
               
-              <div className="flex flex-col sm:flex-row gap-3 justify-center mb-8">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
                 <Link href="/custom-order">
                   <Button
                     size="default"
-                    className="group relative overflow-hidden px-6 py-2 text-sm font-semibold shadow-lg hover:shadow-xl transition-all duration-300"
+                    className="px-6 py-2.5 text-sm font-medium"
                     data-testid="button-order-now"
                   >
-                    <span className="relative z-10 flex items-center">
-                      <Shield className="mr-2 h-4 w-4" />
-                      Shop Now
-                    </span>
+                    <Shield className="mr-2 h-4 w-4" />
+                    Shop Now
                   </Button>
                 </Link>
                 
                 <Link href="/orders">
                   <Button
-                    variant="outline"
+                    variant="secondary"
                     size="default"
-                    className="px-6 py-2 text-sm font-semibold hover-elevate"
+                    className="px-6 py-2.5 text-sm font-medium"
                   >
                     View Collection
                   </Button>
