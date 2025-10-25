@@ -48,11 +48,11 @@ export default function Home() {
   return (
     <div className="min-h-screen bg-background">
       <Navigation />
-      
+
       {/* Hero Section with Banner Image */}
       <section className="relative pt-24 pb-32 px-4 overflow-hidden min-h-[90vh] flex items-center">
         {/* Background Pattern */}
-        <div 
+        <div
           className="absolute inset-0 opacity-5"
           style={{
             backgroundImage: `url(${geometricPattern})`,
@@ -60,15 +60,15 @@ export default function Home() {
             backgroundPosition: 'center',
           }}
         ></div>
-        
+
         {/* Animated Background Gradient Overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-primary/5 animate-gradient"></div>
-        
+
         {/* Floating Orbs Effect */}
         <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-float"></div>
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/15 rounded-full blur-3xl animate-float-delayed"></div>
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-3xl animate-pulse-slow"></div>
-        
+
         <div className="relative max-w-4xl mx-auto w-full">
           <div className="text-center">
               <div className="mb-10">
@@ -76,31 +76,31 @@ export default function Home() {
                   <span className="inline-block text-foreground drop-shadow-md hover:scale-105 transition-transform bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground to-foreground/80" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.08em'}}>Project</span>{" "}
                   <span className="inline-block text-primary drop-shadow-2xl animate-glow bg-gradient-to-br from-primary via-primary to-primary/70 bg-clip-text" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.08em', textShadow: '0 0 40px rgba(220, 38, 38, 0.4)'}}>V8</span>
                 </h1>
-                
+
                 <div className="h-1.5 w-48 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full mb-8 mx-auto animate-shimmer"></div>
-                
+
                 <p className="text-xl sm:text-2xl font-display font-bold mb-8 tracking-wide animate-fade-in-up animation-delay-200" style={{fontFamily: "'Outfit', sans-serif"}}>
                   <span className="text-muted-foreground/70">Made By</span>{" "}
                   <span className="text-foreground hover:text-foreground/80 transition-colors">Drift</span>
                   <span className="text-primary font-black drop-shadow-lg">V8</span>
                 </p>
-                
+
                 <div className="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-primary/15 via-primary/10 to-primary/15 border-2 border-primary/30 mb-8 shadow-xl shadow-primary/20 hover-elevate animate-float-badge backdrop-blur-md">
                   <Sparkles className="h-6 w-6 text-primary animate-pulse" />
                   <span className="text-lg font-display font-bold tracking-wide bg-gradient-to-r from-primary via-primary/90 to-primary bg-clip-text text-transparent" style={{fontFamily: "'Outfit', sans-serif"}}>Premium Development Services</span>
                   <Sparkles className="h-6 w-6 text-primary animate-pulse" />
                 </div>
-                
+
                 <p className="text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed animate-fade-in-up animation-delay-400" style={{fontFamily: "'Inter', sans-serif"}}>
                   Transform your ideas into reality with our expert development services. From Discord bots to full-stack web applications.
                 </p>
               </div>
-              
+
               <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
                 <Link href="/custom-order">
                   <Button
                     size="lg"
-                    className="px-8 py-6 text-base font-bold shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-all hover:scale-105"
+                    className="px-8 py-6 text-base font-bold shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-all hover:scale-105 rounded-full"
                     data-testid="button-order-now"
                   >
                     <Shield className="mr-2 h-5 w-5" />
@@ -108,18 +108,18 @@ export default function Home() {
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </Button>
                 </Link>
-                
+
                 <Link href="/orders">
                   <Button
                     variant="secondary"
                     size="lg"
-                    className="px-8 py-6 text-base font-bold hover:scale-105 transition-all"
+                    className="px-8 py-6 text-base font-bold hover:scale-105 transition-all rounded-full"
                   >
                     View Orders
                   </Button>
                 </Link>
               </div>
-              
+
               {/* Trust Indicators */}
               <div className="flex flex-wrap justify-center gap-8 text-sm mt-12">
                 <div className="flex items-center gap-2 text-muted-foreground">
@@ -155,7 +155,7 @@ export default function Home() {
             {features.map((feature, index) => (
               <Card
                 key={index}
-                className="group relative p-8 hover-elevate transition-all overflow-hidden border-2 border-transparent hover:border-primary/20"
+                className="group relative p-8 hover-elevate transition-all overflow-hidden border-2 border-transparent hover:border-primary/20 rounded-xl"
                 data-testid={`card-feature-${index}`}
               >
                 <div className={`absolute inset-0 bg-gradient-to-br ${feature.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
@@ -185,7 +185,7 @@ export default function Home() {
               (service, index) => (
                 <Card
                   key={index}
-                  className="p-6 text-center hover-elevate transition-all"
+                  className="p-6 text-center hover-elevate transition-all rounded-xl"
                   data-testid={`card-service-${index}`}
                 >
                   <h3 className="text-lg font-display font-semibold text-primary">
@@ -209,12 +209,12 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href="/custom-order">
-              <Button size="lg" data-testid="button-create-custom-order">
+              <Button size="lg" data-testid="button-create-custom-order" className="rounded-full">
                 Create Custom Order
               </Button>
             </Link>
             <Link href="/orders">
-              <Button variant="outline" size="lg" data-testid="button-view-orders">
+              <Button variant="outline" size="lg" data-testid="button-view-orders" className="rounded-full">
                 View Orders
               </Button>
             </Link>
