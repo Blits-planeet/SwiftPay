@@ -27,27 +27,59 @@ export default function Home() {
     <div className="min-h-screen bg-background">
       <Navigation />
       
-      {/* Hero Section */}
-      <section className="pt-32 pb-20 px-4">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-bold mb-6">
-            <span className="text-foreground">Project</span>{" "}
-            <span className="text-primary">V8</span>
-          </h1>
-          <p className="text-xl sm:text-2xl font-display font-medium mb-8 text-muted-foreground">
+      {/* Hero Section with Modern Effects */}
+      <section className="relative pt-24 pb-20 px-4 overflow-hidden">
+        {/* Animated Background Gradient */}
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-primary/10 animate-gradient"></div>
+        
+        {/* Floating Orbs Effect */}
+        <div className="absolute top-20 left-10 w-72 h-72 bg-primary/20 rounded-full blur-3xl animate-float"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-primary/15 rounded-full blur-3xl animate-float-delayed"></div>
+        
+        <div className="relative max-w-7xl mx-auto text-center">
+          {/* Banner Title with Effects */}
+          <div className="mb-8">
+            <h1 className="text-6xl sm:text-7xl lg:text-8xl font-display font-bold mb-4 tracking-tight">
+              <span className="inline-block text-foreground drop-shadow-sm">Project</span>{" "}
+              <span className="inline-block text-primary drop-shadow-lg animate-pulse-subtle">V8</span>
+            </h1>
+            <div className="h-1 w-32 mx-auto bg-gradient-to-r from-transparent via-primary to-transparent rounded-full"></div>
+          </div>
+          
+          <p className="text-xl sm:text-2xl font-display font-medium mb-12 text-muted-foreground">
             Made By <span className="text-foreground">Drift</span>
-            <span className="text-primary">V8</span>
+            <span className="text-primary font-bold">V8</span>
           </p>
+          
           <Link href="/custom-order">
             <Button
-              size="lg"
-              className="text-lg px-8 py-6 rounded-lg shadow-lg"
+              size="default"
+              className="group relative overflow-hidden px-8 py-6 text-base font-semibold shadow-xl hover:shadow-2xl hover:shadow-primary/50 transition-all duration-300 hover:scale-105 active:scale-95"
               data-testid="button-order-now"
             >
-              Order Now
-              <ArrowRight className="ml-2 h-5 w-5" />
+              <span className="relative z-10 flex items-center">
+                Order Now
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </span>
+              <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/90 to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </Button>
           </Link>
+          
+          {/* Subtle Stats or Trust Indicators */}
+          <div className="mt-16 flex flex-wrap justify-center gap-8 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+              <span>Fast Delivery</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+              <span>Secure Payments</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <div className="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+              <span>24/7 Support</span>
+            </div>
+          </div>
         </div>
       </section>
 
