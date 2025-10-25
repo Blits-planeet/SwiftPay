@@ -7,6 +7,87 @@ import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault } from "./payp
 import { createStripeCheckoutSession, verifyStripeSession, getStripePublishableKey } from "./stripe";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // AI Price Estimation
+  app.post("/api/estimate-price", async (req, res) => {
+    try {
+      const { category, description } = req.body;
+      
+      if (!category || !description || description.trim().length < 10) {
+        return res.json({
+          price: 0,
+          difficulty: "Not assessed",
+          estimatedDays: "N/A",
+          difficultyLevel: 0
+        });
+      }
+
+      const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
+      if (!OPENAI_API_KEY) {
+        // Fallback if no API key
+        return res.json({
+          price: 50,
+          difficulty: "Unknown",
+          estimatedDays: "TBD",
+          difficultyLevel: 0
+        });
+      }
+
+      const prompt = `You are a professional software development pricing expert. Analyze this project request and provide a realistic price estimate in USD.
+
+Category: ${category}
+Description: ${description}
+
+Based on the complexity, required skills, time investment, and market rates, provide:
+1. A fair price estimate (minimum $50)
+2. Difficulty level (Easy, Moderate, Medium, Hard, Very Hard)
+3. Estimated completion time
+4. Difficulty score (1-5)
+
+Respond ONLY with valid JSON in this exact format:
+{
+  "price": <number>,
+  "difficulty": "<string>",
+  "estimatedDays": "<string>",
+  "difficultyLevel": <number>
+}`;
+
+      const aiResponse = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${OPENAI_API_KEY}`
+        },
+        body: JSON.stringify({
+          model: "gpt-3.5-turbo",
+          messages: [{ role: "user", content: prompt }],
+          temperature: 0.7,
+          max_tokens: 200
+        })
+      });
+
+      if (!aiResponse.ok) {
+        throw new Error("OpenAI API error");
+      }
+
+      const aiData = await aiResponse.json();
+      const content = aiData.choices[0].message.content.trim();
+      const estimate = JSON.parse(content);
+
+      // Ensure minimum price of $50
+      estimate.price = Math.max(50, Math.round(estimate.price));
+
+      res.json(estimate);
+    } catch (error) {
+      console.error("Error estimating price:", error);
+      res.json({
+        price: 50,
+        difficulty: "Unknown",
+        estimatedDays: "TBD",
+        difficultyLevel: 0
+      });
+    }
+  });
+
   // PayPal routes (from blueprint integration)
   app.get("/paypal/setup", async (req, res) => {
     await loadPaypalDefault(req, res);

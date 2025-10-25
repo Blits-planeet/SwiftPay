@@ -65,154 +65,31 @@ interface ProjectEstimate {
   difficultyLevel: number; // 1-5 scale
 }
 
-// AI-driven price estimation logic based on category and description complexity
-function estimateProject(category: string, description: string): ProjectEstimate {
+// AI-powered price estimation using OpenAI API
+async function estimateProject(category: string, description: string): Promise<ProjectEstimate> {
   // Return default if no category or description provided
-  if (!category || !description.trim()) {
+  if (!category || !description.trim() || description.trim().length < 10) {
     return { price: 0, difficulty: "Not assessed", estimatedDays: "N/A", difficultyLevel: 0 };
   }
 
-  const baseRates: Record<string, number> = {
-    "Discord Bots": 75,
-    "Discord Servers": 35,
-    "Web Development": 150,
-    "Mobile Apps": 250,
-    "Design Services": 50,
-    "Database Setup": 100,
-    "API Integration": 125,
-    "Custom Solution": 100,
-  };
+  try {
+    const response = await fetch("/api/estimate-price", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ category, description }),
+    });
 
-  const baseDays: Record<string, number> = {
-    "Discord Bots": 3,
-    "Discord Servers": 1,
-    "Web Development": 7,
-    "Mobile Apps": 14,
-    "Design Services": 2,
-    "Database Setup": 2,
-    "API Integration": 4,
-    "Custom Solution": 5,
-  };
+    if (!response.ok) {
+      throw new Error("Failed to get AI estimate");
+    }
 
-  let basePrice = baseRates[category] || 100;
-  let baseDaysEstimate = baseDays[category] || 5;
-  const descLower = description.toLowerCase();
-  const wordCount = description.trim().split(/\s+/).length;
-  
-  // AI-like difficulty assessment
-  let difficultyMultiplier = 1.0;
-  
-  // Length-based complexity (more detailed requirements = more complex)
-  if (wordCount > 150) difficultyMultiplier *= 1.6;
-  else if (wordCount > 100) difficultyMultiplier *= 1.4;
-  else if (wordCount > 50) difficultyMultiplier *= 1.2;
-  else if (wordCount < 5) difficultyMultiplier *= 0.5; // Extremely vague - single words or very short
-  else if (wordCount < 20) difficultyMultiplier *= 0.7; // Simple/vague requirements
-  
-  // Technical complexity keywords
-  const highComplexityKeywords = [
-    "machine learning", "ai", "artificial intelligence", "neural network",
-    "blockchain", "cryptocurrency", "scalable", "microservices",
-    "real-time sync", "websocket", "video streaming", "live chat",
-    "payment gateway", "stripe integration", "paypal integration",
-    "oauth", "saml", "sso", "single sign-on", "multi-factor",
-  ];
-  const mediumComplexityKeywords = [
-    "advanced", "complex", "integration", "api", "database",
-    "authentication", "real-time", "dashboard", "admin panel",
-    "user management", "notifications", "email", "automated",
-    "responsive", "mobile-friendly", "cross-platform",
-  ];
-  const multipleKeywords = [
-    "multiple", "various", "several", "many", "different",
-    "integrate", "connect", "combine", "merge",
-  ];
-  
-  // Count keyword matches
-  const highComplexityCount = highComplexityKeywords.filter(kw => descLower.includes(kw)).length;
-  const mediumComplexityCount = mediumComplexityKeywords.filter(kw => descLower.includes(kw)).length;
-  const multipleCount = multipleKeywords.filter(kw => descLower.includes(kw)).length;
-  
-  // Apply complexity multipliers
-  if (highComplexityCount > 0) difficultyMultiplier *= 1.3 + (highComplexityCount * 0.1);
-  if (mediumComplexityCount > 2) difficultyMultiplier *= 1.15 + (mediumComplexityCount * 0.05);
-  if (multipleCount > 1) difficultyMultiplier *= 1.1;
-  
-  // Feature count estimation (mentions of features/requirements)
-  const featureIndicators = descLower.match(/\b(feature|function|need|want|require|should|must|include)\b/g);
-  if (featureIndicators && featureIndicators.length > 5) {
-    difficultyMultiplier *= 1.15;
+    const estimate = await response.json();
+    return estimate;
+  } catch (error) {
+    console.error("Error getting AI estimate:", error);
+    // Fallback to minimal price if AI fails
+    return { price: 50, difficulty: "Unknown", estimatedDays: "TBD", difficultyLevel: 0 };
   }
-  
-  // Timeline urgency (rush jobs cost more)
-  const urgentKeywords = ["urgent", "asap", "quickly", "fast", "rush", "immediately", "soon"];
-  const hasUrgency = urgentKeywords.some(kw => descLower.includes(kw));
-  if (hasUrgency) difficultyMultiplier *= 1.25;
-  
-  // Custom/unique requirements
-  const customKeywords = ["custom", "unique", "bespoke", "tailored", "specific"];
-  const customCount = customKeywords.filter(kw => descLower.includes(kw)).length;
-  if (customCount > 1) difficultyMultiplier *= 1.15;
-  
-  // Apply the difficulty multiplier to base price and days
-  basePrice *= difficultyMultiplier;
-  baseDaysEstimate = Math.ceil(baseDaysEstimate * difficultyMultiplier);
-  
-  // Ensure minimum viable price based on category (if description is too vague)
-  const minPrices: Record<string, number> = {
-    "Discord Bots": 50,
-    "Discord Servers": 25,
-    "Web Development": 100,
-    "Mobile Apps": 200,
-    "Design Services": 35,
-    "Database Setup": 75,
-    "API Integration": 100,
-    "Custom Solution": 75,
-  };
-  
-  const minPrice = minPrices[category] || 75;
-  basePrice = Math.max(basePrice, minPrice);
-  
-  // Determine difficulty level (1-5 scale)
-  let difficultyLevel = 1;
-  let difficultyText = "Easy";
-  
-  if (difficultyMultiplier >= 2.5) {
-    difficultyLevel = 5;
-    difficultyText = "Very Hard";
-  } else if (difficultyMultiplier >= 1.8) {
-    difficultyLevel = 4;
-    difficultyText = "Hard";
-  } else if (difficultyMultiplier >= 1.3) {
-    difficultyLevel = 3;
-    difficultyText = "Medium";
-  } else if (difficultyMultiplier >= 1.1) {
-    difficultyLevel = 2;
-    difficultyText = "Moderate";
-  }
-  
-  // Format estimated days
-  let estimatedDays = "";
-  if (baseDaysEstimate < 1) {
-    estimatedDays = "< 1 day";
-  } else if (baseDaysEstimate === 1) {
-    estimatedDays = "1 day";
-  } else if (baseDaysEstimate < 7) {
-    estimatedDays = `${baseDaysEstimate} days`;
-  } else if (baseDaysEstimate < 14) {
-    estimatedDays = `1-2 weeks`;
-  } else if (baseDaysEstimate < 30) {
-    estimatedDays = `${Math.ceil(baseDaysEstimate / 7)} weeks`;
-  } else {
-    estimatedDays = `${Math.ceil(baseDaysEstimate / 30)} months`;
-  }
-  
-  return {
-    price: Math.round(basePrice),
-    difficulty: difficultyText,
-    estimatedDays,
-    difficultyLevel
-  };
 }
 
 export default function CustomOrder() {
@@ -242,18 +119,25 @@ export default function CustomOrder() {
   const description = form.watch("description");
 
   useEffect(() => {
-    if (category && description) {
-      const estimate = estimateProject(category, description);
-      setProjectEstimate(estimate);
-      form.setValue("estimatedPrice", estimate.price.toString());
-    } else {
-      setProjectEstimate({
-        price: 0,
-        difficulty: "Not assessed",
-        estimatedDays: "N/A",
-        difficultyLevel: 0
-      });
-    }
+    const getEstimate = async () => {
+      if (category && description && description.trim().length >= 10) {
+        const estimate = await estimateProject(category, description);
+        setProjectEstimate(estimate);
+        form.setValue("estimatedPrice", estimate.price.toString());
+      } else {
+        setProjectEstimate({
+          price: 0,
+          difficulty: "Not assessed",
+          estimatedDays: "N/A",
+          difficultyLevel: 0
+        });
+        form.setValue("estimatedPrice", "0");
+      }
+    };
+    
+    // Debounce the API call
+    const timeoutId = setTimeout(getEstimate, 800);
+    return () => clearTimeout(timeoutId);
   }, [category, description, form]);
 
   const submitMutation = useMutation({
@@ -526,10 +410,10 @@ export default function CustomOrder() {
                     type="submit"
                     size="lg"
                     className="w-full"
-                    disabled={submitMutation.isPending}
+                    disabled={submitMutation.isPending || projectEstimate.price === 0}
                     data-testid="button-submit-order"
                   >
-                    {submitMutation.isPending ? "Submitting..." : "Submit Order"}
+                    {submitMutation.isPending ? "Processing..." : "Pay Now"}
                   </Button>
                 </form>
               </Form>
