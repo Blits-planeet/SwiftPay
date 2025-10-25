@@ -27,11 +27,12 @@ export async function createStripeCheckoutSession(req: Request, res: Response) {
     // Create Stripe Checkout Session with automatic payment method detection
     // This enables all payment methods activated in your Stripe Dashboard:
     // - Credit/Debit Cards (Visa, Mastercard, Amex, etc.)
-    // - Cash App Pay
-    // - Cryptocurrency (USDC on supported networks)
-    // - and other payment methods you've enabled
+    // - Apple Pay
+    // - Google Pay
+    // - Link (Stripe's 1-click checkout)
+    // - Klarna (buy now, pay later)
     const session = await stripe.checkout.sessions.create({
-      payment_method_types: ['card', 'link'],
+      payment_method_types: ['card', 'link', 'klarna'],
       line_items: [
         {
           price_data: {

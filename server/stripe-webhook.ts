@@ -62,7 +62,18 @@ export async function handleStripeWebhook(req: Request, res: Response, storage: 
         
         if (pmDetails) {
           if (pmDetails.type === 'card') {
-            paymentMethodType = 'Credit/Debit Card';
+            // Check if it's Apple Pay or Google Pay wallet
+            if (pmDetails.card?.wallet?.type === 'apple_pay') {
+              paymentMethodType = 'Apple Pay';
+            } else if (pmDetails.card?.wallet?.type === 'google_pay') {
+              paymentMethodType = 'Google Pay';
+            } else {
+              paymentMethodType = 'Credit/Debit Card';
+            }
+          } else if (pmDetails.type === 'link') {
+            paymentMethodType = 'Link';
+          } else if (pmDetails.type === 'klarna') {
+            paymentMethodType = 'Klarna';
           } else if (pmDetails.type === 'cashapp') {
             paymentMethodType = 'Cash App';
           } else if (pmDetails.type === 'us_bank_account') {
