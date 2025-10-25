@@ -1,8 +1,8 @@
 
 import { Resend } from 'resend';
 
-// Only initialize Resend if API key is available
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+// Initialize Resend with API key
+const resend = new Resend('re_4cc7f63c-fe43-4260-9eec-2e0bc42be731');
 
 export interface EmailOptions {
   to: string;
@@ -12,19 +12,6 @@ export interface EmailOptions {
 }
 
 export async function sendEmail(options: EmailOptions): Promise<void> {
-  // If no API key is configured, fall back to console logging
-  if (!resend) {
-    console.log("=".repeat(60));
-    console.log("📧 EMAIL NOTIFICATION (No API Key - Console Only)");
-    console.log("=".repeat(60));
-    console.log(`To: ${options.to}`);
-    console.log(`Subject: ${options.subject}`);
-    console.log("-".repeat(60));
-    console.log(options.text);
-    console.log("=".repeat(60));
-    return Promise.resolve();
-  }
-
   try {
     await resend.emails.send({
       from: 'Project V8 <noreply@driftv8.xyz>',
