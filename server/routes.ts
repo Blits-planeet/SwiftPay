@@ -66,7 +66,9 @@ Respond ONLY with valid JSON in this exact format:
       });
 
       if (!aiResponse.ok) {
-        throw new Error("OpenAI API error");
+        const errorText = await aiResponse.text();
+        console.error("OpenAI API error:", aiResponse.status, errorText);
+        throw new Error(`OpenAI API error: ${aiResponse.status} - ${errorText}`);
       }
 
       const aiData = await aiResponse.json();
