@@ -419,6 +419,18 @@
     }
   }
 
+  @keyframes drawArrow {
+    0% {
+      stroke-dashoffset: 200;
+    }
+    50% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: 200;
+    }
+  }
+
   .animate-gradient {
     background-size: 200% 200%;
     animation: gradient 15s ease infinite;

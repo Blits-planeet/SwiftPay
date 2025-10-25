@@ -87,51 +87,61 @@ export default function Home() {
                 <div className="flex flex-col items-center mb-8">
                   <Popover>
                     <PopoverTrigger asChild>
-                      <button className="text-xl sm:text-2xl font-display font-bold mb-8 tracking-wide animate-fade-in-up animation-delay-200 cursor-pointer hover:opacity-80 transition-opacity relative" style={{fontFamily: "'Outfit', sans-serif"}}>
+                      <button className="text-xl sm:text-2xl font-display font-bold mb-8 tracking-wide animate-fade-in-up animation-delay-200 cursor-pointer hover:opacity-80 transition-opacity relative inline-block" style={{fontFamily: "'Outfit', sans-serif"}}>
+                        <div className="absolute -top-16 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1">
+                          <span className="text-xs text-primary/60 font-medium whitespace-nowrap">Click for socials</span>
+                          <svg className="w-12 h-16 text-primary/70" viewBox="0 0 80 100" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                            <path 
+                              d="M 40 10 L 40 30 M 40 30 Q 50 35, 50 45 Q 50 55, 40 60 Q 30 55, 30 45 Q 30 35, 40 30 M 40 60 L 40 80 M 40 80 L 35 75 M 40 80 L 45 75" 
+                              strokeDasharray="200"
+                              strokeDashoffset="200"
+                              style={{
+                                animation: 'drawArrow 2.5s ease-in-out infinite'
+                              }}
+                            />
+                          </svg>
+                        </div>
                         <span className="text-muted-foreground/70">Made By</span>{" "}
                         <span className="text-foreground hover:text-foreground/80 transition-colors">Drift</span>
                         <span className="text-primary font-black drop-shadow-lg">V8</span>
-                        <svg className="absolute -right-12 top-1/2 -translate-y-1/2 w-10 h-10 text-primary/60 animate-pulse" viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round">
-                          <path d="M 20 50 Q 30 20, 50 20 Q 70 20, 80 50 Q 70 80, 50 80 Q 40 80, 35 70" />
-                          <path d="M 35 70 L 30 80 M 35 70 L 42 75" />
-                        </svg>
                       </button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-64 p-4">
-                      <div className="space-y-3">
-                        <h3 className="font-display font-semibold text-sm mb-3">Connect With DriftV8</h3>
+                    <PopoverContent className="w-72 p-5 bg-card border-primary/20 shadow-xl">
+                      <div className="space-y-2">
+                        <h3 className="font-display font-bold text-base mb-4 text-center text-primary">Connect With DriftV8</h3>
                         <a 
                           href="https://discord.gg/driftv8" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="flex items-center space-x-3 text-sm hover:text-primary transition-colors p-2 rounded-lg hover:bg-primary/5"
+                          className="flex items-center justify-center gap-3 text-sm font-medium p-3 rounded-full bg-primary/10 hover:bg-primary/20 border-2 border-primary/30 hover:border-primary/50 transition-all hover-elevate"
+                          data-testid="link-discord"
                         >
-                          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                          <svg className="h-5 w-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028a14.09 14.09 0 0 0 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128a10.2 10.2 0 0 0 .372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127a12.299 12.299 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"/>
                           </svg>
-                          <span>Discord</span>
+                          <span className="text-foreground">Discord Community</span>
                         </a>
                         <a 
-                          href="https://twitter.com/driftv8" 
+                          href="https://discord.gg/driftv8-server" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="flex items-center space-x-3 text-sm hover:text-primary transition-colors p-2 rounded-lg hover:bg-primary/5"
+                          className="flex items-center justify-center gap-3 text-sm font-medium p-3 rounded-full bg-primary/10 hover:bg-primary/20 border-2 border-primary/30 hover:border-primary/50 transition-all hover-elevate"
+                          data-testid="link-discord-server"
                         >
-                          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-                          </svg>
-                          <span>Twitter</span>
+                          <Server className="h-5 w-5 text-primary" />
+                          <span className="text-foreground">Discord Server</span>
                         </a>
                         <a 
-                          href="https://github.com/driftv8" 
+                          href="https://t.me/driftv8" 
                           target="_blank" 
                           rel="noopener noreferrer"
-                          className="flex items-center space-x-3 text-sm hover:text-primary transition-colors p-2 rounded-lg hover:bg-primary/5"
+                          className="flex items-center justify-center gap-3 text-sm font-medium p-3 rounded-full bg-primary/10 hover:bg-primary/20 border-2 border-primary/30 hover:border-primary/50 transition-all hover-elevate"
+                          data-testid="link-telegram"
                         >
-                          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                          <svg className="h-5 w-5 text-primary" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/>
                           </svg>
-                          <span>GitHub</span>
+                          <span className="text-foreground">Telegram</span>
                         </a>
                       </div>
                     </PopoverContent>
