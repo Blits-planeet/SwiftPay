@@ -72,14 +72,14 @@ export default function Home() {
         <div className="relative max-w-4xl mx-auto w-full">
           <div className="text-center">
               <div className="mb-10">
-                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-display font-black mb-8 tracking-wide animate-fade-in-up">
-                  <span className="inline-block text-foreground drop-shadow-md hover:scale-105 transition-transform bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground to-foreground/80" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.05em'}}>Project</span>{" "}
-                  <span className="inline-block text-primary drop-shadow-2xl animate-glow bg-gradient-to-br from-primary via-primary to-primary/70 bg-clip-text" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.05em', textShadow: '0 0 40px rgba(220, 38, 38, 0.4)'}}>V8</span>
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-display font-black mb-6 tracking-wide animate-fade-in-up leading-tight">
+                  <span className="inline-block text-foreground drop-shadow-md hover:scale-105 transition-transform bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground to-foreground/80" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.08em'}}>Project</span>{" "}
+                  <span className="inline-block text-primary drop-shadow-2xl animate-glow bg-gradient-to-br from-primary via-primary to-primary/70 bg-clip-text" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.08em', textShadow: '0 0 40px rgba(220, 38, 38, 0.4)'}}>V8</span>
                 </h1>
                 
-                <div className="h-1.5 w-48 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full mb-10 mx-auto animate-shimmer"></div>
+                <div className="h-1.5 w-48 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full mb-8 mx-auto animate-shimmer"></div>
                 
-                <p className="text-3xl sm:text-4xl font-display font-bold mb-8 tracking-wide animate-fade-in-up animation-delay-200" style={{fontFamily: "'Outfit', sans-serif"}}>
+                <p className="text-xl sm:text-2xl font-display font-bold mb-8 tracking-wide animate-fade-in-up animation-delay-200" style={{fontFamily: "'Outfit', sans-serif"}}>
                   <span className="text-muted-foreground/70">Made By</span>{" "}
                   <span className="text-foreground hover:text-foreground/80 transition-colors">Drift</span>
                   <span className="text-primary font-black drop-shadow-lg">V8</span>
