@@ -29,6 +29,7 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       data-testid="button-theme-toggle"
       title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+      className="hover-elevate transition-all duration-300 border-2 border-transparent hover:border-primary/30 hover:bg-primary/5"
     >
       {theme === "light" ? (
         <Moon className="h-5 w-5" />
