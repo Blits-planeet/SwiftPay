@@ -72,9 +72,9 @@ export default function Home() {
         <div className="relative max-w-4xl mx-auto w-full">
           <div className="text-center">
               <div className="mb-10">
-                <h1 className="text-6xl sm:text-7xl lg:text-9xl font-display font-black mb-8 tracking-tight animate-fade-in-up">
-                  <span className="inline-block text-foreground drop-shadow-md hover:scale-105 transition-transform bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground to-foreground/80" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '-0.02em'}}>Project</span>{" "}
-                  <span className="inline-block text-primary drop-shadow-2xl animate-glow bg-gradient-to-br from-primary via-primary to-primary/70 bg-clip-text" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '-0.02em', textShadow: '0 0 40px rgba(220, 38, 38, 0.4)'}}>V8</span>
+                <h1 className="text-6xl sm:text-7xl lg:text-9xl font-display font-black mb-8 tracking-normal animate-fade-in-up">
+                  <span className="inline-block text-foreground drop-shadow-md hover:scale-105 transition-transform bg-clip-text text-transparent bg-gradient-to-br from-foreground via-foreground to-foreground/80" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.01em'}}>Project</span>{" "}
+                  <span className="inline-block text-primary drop-shadow-2xl animate-glow bg-gradient-to-br from-primary via-primary to-primary/70 bg-clip-text" style={{fontFamily: "'Outfit', sans-serif", letterSpacing: '0.01em', textShadow: '0 0 40px rgba(220, 38, 38, 0.4)'}}>V8</span>
                 </h1>
                 
                 <div className="h-1.5 w-48 bg-gradient-to-r from-transparent via-primary to-transparent rounded-full mb-10 mx-auto animate-shimmer"></div>
