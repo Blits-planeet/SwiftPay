@@ -181,22 +181,37 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section className="py-20 px-4">
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl sm:text-4xl font-display font-semibold text-center mb-12">
-            Our Services
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <section className="py-24 px-4 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-card/30 to-background"></div>
+        
+        {/* Floating Widget Effects */}
+        <div className="absolute top-10 left-20 w-64 h-64 bg-primary/15 rounded-full blur-3xl animate-float pointer-events-none"></div>
+        <div className="absolute bottom-10 right-20 w-80 h-80 bg-primary/10 rounded-full blur-3xl animate-float-delayed pointer-events-none"></div>
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-primary/5 rounded-full blur-3xl animate-pulse-slow pointer-events-none"></div>
+        
+        <div className="relative max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl sm:text-4xl font-display font-bold mb-4">
+              Our Services
+            </h2>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+              Comprehensive development solutions tailored to your needs
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {["Discord Bots", "Discord Servers", "Web Development", "Custom Solutions"].map(
               (service, index) => (
                 <Card
                   key={index}
-                  className="group p-6 text-center hover-elevate transition-all duration-300 rounded-2xl border-2 border-transparent hover:border-primary/30 hover:shadow-lg hover:shadow-primary/20 cursor-pointer bg-primary"
+                  className="group relative p-8 hover-elevate transition-all duration-300 overflow-hidden border-2 border-transparent hover:border-primary/30 rounded-2xl hover:shadow-lg hover:shadow-primary/20 cursor-pointer"
                   data-testid={`card-service-${index}`}
                 >
-                  <h3 className="text-lg font-display font-semibold text-primary-foreground group-hover:scale-105 transition-transform">
-                    {service}
-                  </h3>
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-primary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                  <div className="relative text-center">
+                    <h3 className="text-lg font-display font-semibold group-hover:text-primary transition-colors">
+                      {service}
+                    </h3>
+                  </div>
                 </Card>
               )
             )}
